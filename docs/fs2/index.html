@@ -17,12 +17,12 @@
 	<header class="fs2-header">
 		<div class="fs2-header__inner">
 			<h1>Portal SI CEFET/RJ — Fábrica de Software II</h1>
-			<p class="fs2-header__meta">Business Case · Project Charter · Cronograma Gantt · Backlog</p>
+			<p class="fs2-header__meta">Business Case · Project Charter · Cronograma Gantt · Backlog · Project Libre</p>
 			<div class="fs2-header__badges">
-				<span class="fs2-badge fs2-badge--primary">Versão 2.0 · Ago/2026</span>
-				<span class="fs2-badge fs2-badge--warning">Marco M1: 03/09/2026</span>
-				<span class="fs2-badge fs2-badge--danger">Go-live: 27/11/2026</span>
-				<span class="fs2-badge fs2-badge--success">Acadêmico: 30/11/2026</span>
+				<span class="fs2-badge fs2-badge--primary">Status 26/11/2026</span>
+				<span class="fs2-badge fs2-badge--warning">M1: 03/09</span>
+				<span class="fs2-badge fs2-badge--danger">M2 Go-live: 04/12</span>
+				<span class="fs2-badge fs2-badge--success">M3: 07/12</span>
 			</div>
 		</div>
 	</header>
@@ -38,10 +38,13 @@
 			</p>
 
 			<div class="fs2-callout fs2-callout--info">
-				<span class="fs2-callout__title">Por que HTML em vez de Word?</span>
-				Documentação viva e rastreável no repositório; Gantt interativo com dependências;
-				backlog editável; visual alinhado ao Design System gov.br do portal;
-				exportação para PDF via impressão do navegador (<kbd>Ctrl+P</kbd>) quando necessário.
+				<span class="fs2-callout__title">Situação em 26/11 · o que este hub mostra</span>
+				<strong>Feito:</strong> S0–S4 (base do portal). <strong>Em andamento:</strong> prep da VM Oracle (~70%) e apresentação acadêmica.
+				<strong>À frente:</strong> publicar, testar, credenciais → M2 (04/12) → M3 (07/12).
+				Paralisadas = insumo externo (não bloqueiam o go-live).
+				Documentação HTML versionada no Git; Gantt e backlog para o dia a dia.
+				Engenharia completa (FS, recursos, custos realísticos ≈ R$ 80 mil + indiretos):
+				<a href="project-libre/">Project Libre</a>.
 			</div>
 
 			<div class="fs2-milestones">
@@ -52,18 +55,18 @@
 				</div>
 				<div class="fs2-milestone">
 					<div class="fs2-milestone__label">M2 — Produto</div>
-					<div class="fs2-milestone__date">27/11</div>
+					<div class="fs2-milestone__date">04/12</div>
 					<p style="margin:0.5rem 0 0;font-size:0.875rem">Oracle Always Free + credenciais</p>
 				</div>
 				<div class="fs2-milestone">
 					<div class="fs2-milestone__label">M3 — Acadêmico</div>
-					<div class="fs2-milestone__date">30/11</div>
+					<div class="fs2-milestone__date">07/12</div>
 					<p style="margin:0.5rem 0 0;font-size:0.875rem">Apresentação e aceite final</p>
 				</div>
 				<div class="fs2-milestone" style="border-top-color:var(--govbr-gray-60)">
 					<div class="fs2-milestone__label">Contingência</div>
-					<div class="fs2-milestone__date">01–12/12</div>
-					<p style="margin:0.5rem 0 0;font-size:0.875rem">Reserva curta pós-entrega</p>
+					<div class="fs2-milestone__date">08–15/12</div>
+					<p style="margin:0.5rem 0 0;font-size:0.875rem">Residual pós-go-live (insumo externo)</p>
 				</div>
 			</div>
 		</section>
@@ -83,11 +86,15 @@
 			</a>
 			<a class="fs2-card" href="cronograma-gantt.html">
 				<h2>Cronograma Gantt</h2>
-				<p>Sprints, dependências e marcos 03/09 · 27/11 · 30/11. Go-live replanejado para a Oracle Always Free.</p>
+				<p>Sprints, dependências e marcos 03/09 · 04/12 · 07/12. Go-live Oracle (adiado +1 semana).</p>
 			</a>
 			<a class="fs2-card" href="cronograma-gantt.html#backlog">
 				<h2>Backlog de produto</h2>
 				<p>RF01–RF34 + trilhas TI/conteúdo mapeados por sprint, status e Definition of Done.</p>
+			</a>
+			<a class="fs2-card" href="project-libre/">
+				<h2>Project Libre</h2>
+				<p>EAP, FS, recursos, baseline, % concluído e custos realísticos (Charter + PC/energia/internet).</p>
 			</a>
 		</div>
 
@@ -105,9 +112,9 @@
 			<h2>Como usar</h2>
 			<ol>
 				<li>Abra os arquivos HTML no navegador (duplo clique ou servidor local).</li>
-				<li>Revise placeholders <code>[Gerente]</code> e <code>[Colega 1–3]</code> com a equipe.</li>
+				<li>Responsáveis no backlog: Yago, Mauro, Caleb, Nicolas, Equipe (alinhados ao Project Libre).</li>
 				<li>Para PDF: abra o <a href="business-case.html">Business Case</a> ou o charter → botão de exportação / <kbd>Ctrl+P</kbd> → «Salvar como PDF».</li>
-				<li>Atualize <code>assets/backlog.js</code> e <code>assets/gantt-data.js</code> a cada sprint.</li>
+				<li>Atualize <code>assets/backlog.js</code> e <code>assets/gantt-data.js</code> a cada sprint; o detalhe de rede/recursos fica em <code>project-libre/</code>.</li>
 			</ol>
 		</section>
 	</main>

@@ -129,6 +129,7 @@ body {
 	border-radius: var(--radius);
 	cursor: pointer;
 	box-shadow: var(--shadow);
+	text-decoration: none;
 }
 
 .fs2-export__btn:hover,
@@ -312,6 +313,11 @@ table.fs2-table caption {
 .fs2-status--partial {
 	background: #fff3cd;
 	color: #856404;
+}
+
+.fs2-status--progress {
+	background: #d4e5ff;
+	color: #1351b4;
 }
 
 .fs2-status--pending {

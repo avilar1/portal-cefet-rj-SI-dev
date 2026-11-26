@@ -22,15 +22,15 @@
 				<p class="fs2-header__meta">Sprints de 15 dias · Atividades · Dependências · Backlog RF01–RF34</p>
 				<div class="fs2-header__badges">
 					<span class="fs2-badge fs2-badge--warning">M1: 03/09</span>
-					<span class="fs2-badge fs2-badge--danger">M2 Go-live: 27/11</span>
-					<span class="fs2-badge fs2-badge--success">M3 Acadêmico: 30/11</span>
+					<span class="fs2-badge fs2-badge--danger">M2 Go-live: 04/12</span>
+					<span class="fs2-badge fs2-badge--success">M3 Acadêmico: 07/12</span>
 				</div>
 			</div>
 			<div class="fs2-export no-print">
-				<button type="button" class="fs2-export__btn" id="btn-export-projectlibre">
-					Baixar para o Project Libre
-				</button>
-				<p class="fs2-export__hint">Arquivo XML · no programa, Arquivo → Abrir</p>
+				<a class="fs2-export__btn" href="project-libre/cronograma-portal-si-fs2.xml" download>
+					Baixar Project Libre (XML)
+				</a>
+				<p class="fs2-export__hint">Arquivo completo (custos, recursos, FS) · no Libre: Arquivo → Abrir</p>
 			</div>
 		</div>
 	</header>
@@ -41,6 +41,7 @@
 			<a href="#gantt" aria-current="page">Gantt</a>
 			<a href="#backlog">Backlog</a>
 			<a href="#sprints">Sprints</a>
+			<a href="project-libre/">Project Libre</a>
 		</div>
 	</nav>
 
@@ -49,20 +50,18 @@
 			<h2>Cronograma por atividades</h2>
 			<p>
 				Visão do Portal SI CEFET/RJ ao longo das sprints: entregas concluídas, caminho crítico do go-live
-				e marcos de aceite (M1 em 03/09, M2 em 27/11 e M3 em 30/11).
+				e marcos de aceite (M1 em 03/09, M2 em 04/12 e M3 em 07/12).
 			</p>
 			<div class="fs2-callout fs2-callout--info">
-				<span class="fs2-callout__title">Situação do cronograma (atualizado em 20/11)</span>
-				O go-live operacional está previsto para <strong>27/11</strong>, com publicação na Oracle Always Free
-				(mesmo padrão da homologação) e entrega das credenciais aos professores.
-				A entrega acadêmica final permanece em <strong>30/11</strong>.
-				O que já foi entregue ao produto aparece como concluído; o que depende de insumos externos
-				(dados oficiais, validação da coordenação ou decisão de TI) fica <strong>paralisado</strong>
-				na Contingência e <strong>não impede</strong> o go-live.
-				Entre 05 e 17/11 houve <strong>pausa técnica</strong> por demandas externas.
-				A reserva de 01 a 12/12 cobre ajustes pós-feedback e, se a TI institucional liberar, o domínio do portal.
-				No gráfico, as barras coloridas mostram a <strong>situação vigente</strong>; a faixa cinza sob cada atividade
-				é a <strong>linha de base</strong> (plano original, com go-live em 15/11).
+				<span class="fs2-callout__title">Situação do cronograma (atualizado em 26/11)</span>
+				<strong>Até onde fomos:</strong> S0–S4 concluídas; pausa técnica 05–17/11 registrada;
+				preparação da VM Oracle em andamento (~70%); publicação, teste e credenciais ainda à frente.
+				<strong>Marcos vigentes:</strong> M2 go-live Oracle em <strong>04/12</strong> (adiado +1 semana em relação ao plano anterior);
+				M3 acadêmico em <strong>07/12</strong>.
+				O que depende de insumo externo fica <strong>paralisado</strong> na Contingência e <strong>não bloqueia</strong> o M2.
+				Barras coloridas = situação vigente; faixa cinza = <strong>baseline</strong> (go-live original 15/11).
+				Este hub comunica status e marcos. Custos, recursos e rede FS nivelada:
+				<a href="project-libre/">Project Libre</a>.
 			</div>
 
 			<div class="fs2-gantt-legend">
@@ -157,7 +156,7 @@
 
 	<footer class="fs2-footer">
 		<div class="fs2-footer__inner">
-			Portal SI CEFET/RJ · Fábrica de Software II · Cronograma vigente com linha de base · Atualizado em 20/11/2026
+			Portal SI CEFET/RJ · Fábrica de Software II · Cronograma vigente com linha de base · Atualizado em 26/11/2026
 		</div>
 	</footer>
 
@@ -182,6 +181,7 @@
 			var map = {
 				done: "fs2-status--done",
 				partial: "fs2-status--partial",
+				in_progress: "fs2-status--progress",
 				pending: "fs2-status--pending",
 				paused: "fs2-status--paused"
 			};
@@ -192,6 +192,7 @@
 			var map = {
 				done: "Entregue",
 				partial: "Parcial",
+				in_progress: "Em andamento",
 				pending: "Pendente",
 				paused: "Paralisada"
 			};
@@ -643,8 +644,6 @@
 		}
 
 		document.addEventListener("DOMContentLoaded", function () {
-			var exportBtn = document.getElementById("btn-export-projectlibre");
-			if (exportBtn) exportBtn.addEventListener("click", downloadProjectLibre);
 			renderMilestonesBanner();
 			buildGanttFilters();
 			buildViewButtons();

@@ -10,12 +10,12 @@
  */
 window.FS2_GANTT = {
 	viewMode: "Day",
-	asOf: "2026-11-20",
-	baselineLabel: "Baseline (plano original até o replanejamento de 19/11)",
+	asOf: "2026-11-26",
+	baselineLabel: "Baseline (plano original até o replanejamento de 19/11; go-live antigo 15/11)",
 	milestones: [
 		{ date: "2026-09-03", label: "M1 — Charter acadêmico", class: "milestone-charter" },
-		{ date: "2026-11-27", label: "M2 — Go-live Oracle + credenciais", class: "milestone-product" },
-		{ date: "2026-11-30", label: "M3 — Entrega acadêmica", class: "milestone-academic" }
+		{ date: "2026-12-04", label: "M2 — Go-live Oracle + credenciais", class: "milestone-product" },
+		{ date: "2026-12-07", label: "M3 — Entrega acadêmica", class: "milestone-academic" }
 	],
 	tasks: [
 		/* —— S0 — Fundação —— */
@@ -110,72 +110,72 @@ window.FS2_GANTT = {
 
 		{ id: "buf-gap-nov", name: "Pausa técnica — demandas externas / outro projeto", start: "2026-11-05", end: "2026-11-17", progress: 100, custom_class: "bar-buffer", group: "Contingência" },
 
-		/* —— S5 — realizado (Oracle). Baseline = plano antigo (CEFET / go-live 15/11) —— */
+		/* —— S5 — go-live adiado +1 semana (M2 04/12). Baseline = plano antigo (go-live 15/11) —— */
 		{
 			id: "sum-s5",
 			name: "S5 — Go-live Oracle",
 			start: "2026-11-19",
-			end: "2026-11-27",
-			progress: 8,
+			end: "2026-12-04",
+			progress: 35,
 			custom_class: "bar-summary",
 			group: "S5",
 			summary: true,
 			baseline_start: "2026-11-03",
 			baseline_end: "2026-11-15"
 		},
-		{ id: "s5-prep", name: "S5: Preparar VM Oracle (padrão da homologação)", start: "2026-11-19", end: "2026-11-21", progress: 15, dependencies: "buf-gap-nov", custom_class: "bar-critical", group: "S5", baseline_start: "2026-11-03", baseline_end: "2026-11-05" },
-		{ id: "s5-deploy", name: "S5: Publicar na Oracle Always Free", start: "2026-11-23", end: "2026-11-23", progress: 0, dependencies: "s5-prep", custom_class: "bar-critical", group: "S5", baseline_start: "2026-11-03", baseline_end: "2026-11-08" },
-		{ id: "s5-test", name: "S5: Teste do portal publicado", start: "2026-11-25", end: "2026-11-25", progress: 0, dependencies: "s5-deploy", custom_class: "bar-critical", group: "S5", baseline_start: "2026-11-03", baseline_end: "2026-11-10" },
-		{ id: "s5-cred", name: "S5: Credenciais dos professores", start: "2026-11-25", end: "2026-11-25", progress: 0, dependencies: "s5-deploy", custom_class: "bar-critical", group: "S5", baseline_start: "2026-11-12", baseline_end: "2026-11-14" },
-		{ id: "m2-product", name: "M2 — Go-live Oracle + credenciais", start: "2026-11-27", end: "2026-11-27", progress: 0, dependencies: "s5-cred,s5-test", custom_class: "bar-milestone", group: "S5", baseline_start: "2026-11-15", baseline_end: "2026-11-15" },
+		{ id: "s5-prep", name: "S5: Preparar VM Oracle (padrão da homologação)", start: "2026-11-19", end: "2026-11-26", progress: 70, dependencies: "buf-gap-nov", custom_class: "bar-progress", group: "S5", baseline_start: "2026-11-03", baseline_end: "2026-11-05" },
+		{ id: "s5-deploy", name: "S5: Publicar na Oracle Always Free", start: "2026-11-27", end: "2026-12-01", progress: 0, dependencies: "s5-prep", custom_class: "bar-critical", group: "S5", baseline_start: "2026-11-03", baseline_end: "2026-11-08" },
+		{ id: "s5-test", name: "S5: Teste do portal publicado", start: "2026-12-02", end: "2026-12-03", progress: 0, dependencies: "s5-deploy", custom_class: "bar-critical", group: "S5", baseline_start: "2026-11-03", baseline_end: "2026-11-10" },
+		{ id: "s5-cred", name: "S5: Credenciais dos professores", start: "2026-12-02", end: "2026-12-03", progress: 0, dependencies: "s5-deploy", custom_class: "bar-critical", group: "S5", baseline_start: "2026-11-12", baseline_end: "2026-11-14" },
+		{ id: "m2-product", name: "M2 — Go-live Oracle + credenciais", start: "2026-12-04", end: "2026-12-04", progress: 0, dependencies: "s5-cred,s5-test", custom_class: "bar-milestone", group: "S5", baseline_start: "2026-11-15", baseline_end: "2026-11-15" },
 
 		/* —— S6 —— */
 		{
 			id: "sum-s6",
 			name: "S6 — Entrega acadêmica",
-			start: "2026-11-23",
-			end: "2026-11-30",
-			progress: 0,
+			start: "2026-11-26",
+			end: "2026-12-07",
+			progress: 15,
 			custom_class: "bar-summary",
 			group: "S6",
 			summary: true,
 			baseline_start: "2026-11-16",
 			baseline_end: "2026-11-30"
 		},
-		{ id: "s6-doc", name: "S6: DEPLOY e BACKUP desta publicação", start: "2026-11-23", end: "2026-11-28", progress: 0, dependencies: "s5-prep", custom_class: "bar-planned", group: "S6", baseline_start: "2026-11-16", baseline_end: "2026-11-25" },
-		{ id: "s6-pres", name: "S6: Apresentação da disciplina", start: "2026-11-26", end: "2026-11-28", progress: 0, dependencies: "s5-deploy", custom_class: "bar-planned", group: "S6", baseline_start: "2026-11-23", baseline_end: "2026-11-29" },
-		{ id: "m3-academic", name: "M3 — Entrega acadêmica", start: "2026-11-30", end: "2026-11-30", progress: 0, dependencies: "s6-pres,m2-product", custom_class: "bar-milestone", group: "S6", baseline_start: "2026-11-30", baseline_end: "2026-11-30" },
+		{ id: "s6-doc", name: "S6: DEPLOY e BACKUP desta publicação", start: "2026-11-28", end: "2026-12-05", progress: 0, dependencies: "s5-prep", custom_class: "bar-planned", group: "S6", baseline_start: "2026-11-16", baseline_end: "2026-11-25" },
+		{ id: "s6-pres", name: "S6: Apresentação da disciplina", start: "2026-11-26", end: "2026-12-05", progress: 25, custom_class: "bar-progress", group: "S6", baseline_start: "2026-11-23", baseline_end: "2026-11-29" },
+		{ id: "m3-academic", name: "M3 — Entrega acadêmica", start: "2026-12-07", end: "2026-12-07", progress: 0, dependencies: "s6-pres,m2-product", custom_class: "bar-milestone", group: "S6", baseline_start: "2026-11-30", baseline_end: "2026-11-30" },
 
 		/* —— Contingência —— */
 		{
 			id: "sum-buf",
 			name: "Contingência e paralisadas",
 			start: "2026-11-05",
-			end: "2026-12-12",
+			end: "2026-12-15",
 			progress: 0,
 			custom_class: "bar-summary",
 			group: "Contingência",
 			summary: true
 		},
-		{ id: "s1-rf03-pause", name: "Paralisada: RF03 validação coordenação / ementas", start: "2026-12-01", end: "2026-12-03", progress: 0, custom_class: "bar-paused", group: "Contingência" },
-		{ id: "s1-content-pause", name: "Paralisada: coleta complementar (dado externo)", start: "2026-12-01", end: "2026-12-03", progress: 0, custom_class: "bar-paused", group: "Contingência" },
-		{ id: "s2-rf11-pause", name: "Paralisada: RF11 convênios reais", start: "2026-12-01", end: "2026-12-04", progress: 0, custom_class: "bar-paused", group: "Contingência" },
-		{ id: "s2-rf12-pause", name: "Paralisada: RF12 import planilha docentes", start: "2026-12-01", end: "2026-12-05", progress: 0, custom_class: "bar-paused", group: "Contingência", baseline_start: "2026-09-19", baseline_end: "2026-10-03" },
-		{ id: "s2-pop-pause", name: "Paralisada: população docente restante", start: "2026-12-03", end: "2026-12-08", progress: 0, custom_class: "bar-paused", group: "Contingência" },
-		{ id: "s3-rf25-pause", name: "Paralisada: RF25 lista real de TCCs", start: "2026-12-01", end: "2026-12-04", progress: 0, custom_class: "bar-paused", group: "Contingência" },
-		{ id: "s3-rf15-pause", name: "Paralisada: RF15 Showcase excelência", start: "2026-12-01", end: "2026-12-05", progress: 0, custom_class: "bar-paused", group: "Contingência", baseline_start: "2026-10-04", baseline_end: "2026-10-18" },
-		{ id: "s3-rf16-pause", name: "Paralisada: RF16 Formulário parceiros", start: "2026-12-05", end: "2026-12-09", progress: 0, custom_class: "bar-paused", group: "Contingência", baseline_start: "2026-10-04", baseline_end: "2026-10-18" },
-		{ id: "s3-rf23-pause", name: "Paralisada: RF23 Serviços acadêmicos", start: "2026-12-01", end: "2026-12-05", progress: 0, custom_class: "bar-paused", group: "Contingência", baseline_start: "2026-10-04", baseline_end: "2026-10-18" },
-		{ id: "s3-rf24-pause", name: "Paralisada: RF24 Ferramentas digitais", start: "2026-12-03", end: "2026-12-08", progress: 0, custom_class: "bar-paused", group: "Contingência", baseline_start: "2026-10-04", baseline_end: "2026-10-18" },
-		{ id: "s4-rf28-pause", name: "Paralisada: RF28 prazo/integração ouvidoria", start: "2026-12-01", end: "2026-12-03", progress: 0, custom_class: "bar-paused", group: "Contingência" },
-		{ id: "s4-rf30-pause", name: "Paralisada: RF30–32 ajuste fino operação", start: "2026-12-01", end: "2026-12-03", progress: 0, custom_class: "bar-paused", group: "Contingência" },
-		{ id: "s4-rf33-pause", name: "Paralisada: RF33 cobertura residual da busca", start: "2026-12-01", end: "2026-12-03", progress: 0, custom_class: "bar-paused", group: "Contingência" },
-		{ id: "s4-rf34-pause", name: "Paralisada: RF34 SEO / sitemap residual", start: "2026-12-03", end: "2026-12-05", progress: 0, custom_class: "bar-paused", group: "Contingência" },
-		{ id: "s4-rnf-pause", name: "Paralisada: RNF Lighthouse / polimento", start: "2026-12-01", end: "2026-12-04", progress: 0, custom_class: "bar-paused", group: "Contingência" },
-		{ id: "s4-pop-pause", name: "Paralisada: população dados — pico restante", start: "2026-12-04", end: "2026-12-09", progress: 0, custom_class: "bar-paused", group: "Contingência" },
-		{ id: "s1-ti-pause", name: "Paralisada: TI CEFET — primeiro contato", start: "2026-12-01", end: "2026-12-05", progress: 0, custom_class: "bar-paused", group: "Contingência", baseline_start: "2026-09-04", baseline_end: "2026-09-18" },
-		{ id: "s4-ti-pause", name: "Paralisada: servidor institucional CEFET", start: "2026-12-05", end: "2026-12-12", progress: 0, custom_class: "bar-paused", group: "Contingência", baseline_start: "2026-10-19", baseline_end: "2026-11-02" },
-		{ id: "buf-dec", name: "Reserva — ajuste pós-feedback e domínio", start: "2026-12-02", end: "2026-12-12", progress: 0, dependencies: "m3-academic", custom_class: "bar-planned", group: "Contingência", baseline_start: "2026-12-01", baseline_end: "2026-12-31" }
+		{ id: "s1-rf03-pause", name: "Paralisada: RF03 validação coordenação / ementas", start: "2026-12-08", end: "2026-12-10", progress: 0, custom_class: "bar-paused", group: "Contingência" },
+		{ id: "s1-content-pause", name: "Paralisada: coleta complementar (dado externo)", start: "2026-12-08", end: "2026-12-10", progress: 0, custom_class: "bar-paused", group: "Contingência" },
+		{ id: "s2-rf11-pause", name: "Paralisada: RF11 convênios reais", start: "2026-12-08", end: "2026-12-11", progress: 0, custom_class: "bar-paused", group: "Contingência" },
+		{ id: "s2-rf12-pause", name: "Paralisada: RF12 import planilha docentes", start: "2026-12-08", end: "2026-12-12", progress: 0, custom_class: "bar-paused", group: "Contingência", baseline_start: "2026-09-19", baseline_end: "2026-10-03" },
+		{ id: "s2-pop-pause", name: "Paralisada: população docente restante", start: "2026-12-10", end: "2026-12-15", progress: 0, custom_class: "bar-paused", group: "Contingência" },
+		{ id: "s3-rf25-pause", name: "Paralisada: RF25 lista real de TCCs", start: "2026-12-08", end: "2026-12-11", progress: 0, custom_class: "bar-paused", group: "Contingência" },
+		{ id: "s3-rf15-pause", name: "Paralisada: RF15 Showcase excelência", start: "2026-12-08", end: "2026-12-12", progress: 0, custom_class: "bar-paused", group: "Contingência", baseline_start: "2026-10-04", baseline_end: "2026-10-18" },
+		{ id: "s3-rf16-pause", name: "Paralisada: RF16 Formulário parceiros", start: "2026-12-12", end: "2026-12-15", progress: 0, custom_class: "bar-paused", group: "Contingência", baseline_start: "2026-10-04", baseline_end: "2026-10-18" },
+		{ id: "s3-rf23-pause", name: "Paralisada: RF23 Serviços acadêmicos", start: "2026-12-08", end: "2026-12-12", progress: 0, custom_class: "bar-paused", group: "Contingência", baseline_start: "2026-10-04", baseline_end: "2026-10-18" },
+		{ id: "s3-rf24-pause", name: "Paralisada: RF24 Ferramentas digitais", start: "2026-12-10", end: "2026-12-15", progress: 0, custom_class: "bar-paused", group: "Contingência", baseline_start: "2026-10-04", baseline_end: "2026-10-18" },
+		{ id: "s4-rf28-pause", name: "Paralisada: RF28 prazo/integração ouvidoria", start: "2026-12-08", end: "2026-12-10", progress: 0, custom_class: "bar-paused", group: "Contingência" },
+		{ id: "s4-rf30-pause", name: "Paralisada: RF30–32 ajuste fino operação", start: "2026-12-08", end: "2026-12-10", progress: 0, custom_class: "bar-paused", group: "Contingência" },
+		{ id: "s4-rf33-pause", name: "Paralisada: RF33 cobertura residual da busca", start: "2026-12-08", end: "2026-12-10", progress: 0, custom_class: "bar-paused", group: "Contingência" },
+		{ id: "s4-rf34-pause", name: "Paralisada: RF34 SEO / sitemap residual", start: "2026-12-10", end: "2026-12-12", progress: 0, custom_class: "bar-paused", group: "Contingência" },
+		{ id: "s4-rnf-pause", name: "Paralisada: RNF Lighthouse / polimento", start: "2026-12-08", end: "2026-12-11", progress: 0, custom_class: "bar-paused", group: "Contingência" },
+		{ id: "s4-pop-pause", name: "Paralisada: população dados — pico restante", start: "2026-12-11", end: "2026-12-15", progress: 0, custom_class: "bar-paused", group: "Contingência" },
+		{ id: "s1-ti-pause", name: "Paralisada: TI CEFET — primeiro contato", start: "2026-12-08", end: "2026-12-12", progress: 0, custom_class: "bar-paused", group: "Contingência", baseline_start: "2026-09-04", baseline_end: "2026-09-18" },
+		{ id: "s4-ti-pause", name: "Paralisada: servidor institucional CEFET", start: "2026-12-12", end: "2026-12-15", progress: 0, custom_class: "bar-paused", group: "Contingência", baseline_start: "2026-10-19", baseline_end: "2026-11-02" },
+		{ id: "buf-dec", name: "Reserva — ajuste pós-feedback e domínio", start: "2026-12-09", end: "2026-12-15", progress: 0, dependencies: "m3-academic", custom_class: "bar-planned", group: "Contingência", baseline_start: "2026-12-01", baseline_end: "2026-12-31" }
 	],
 	groups: ["S0", "S1", "S2", "S3", "S4", "S5", "S6", "Contingência"]
 };
