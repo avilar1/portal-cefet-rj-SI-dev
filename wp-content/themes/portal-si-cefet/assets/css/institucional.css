@@ -17,8 +17,11 @@
 
 .portal-inst-zona-a__logo {
 	flex-shrink: 0;
+	display: block;
 	width: auto;
-	height: 6.5rem;
+	max-width: min(100%, 22rem);
+	height: auto;
+	max-height: 4.5rem;
 }
 
 @media (max-width: 40rem) {

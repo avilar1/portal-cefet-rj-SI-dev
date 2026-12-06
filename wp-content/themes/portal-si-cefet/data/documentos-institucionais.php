@@ -12,9 +12,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return array(
-	'intro_default' => 'Projeto pedagógico, regulamentos, resoluções e arquivos oficiais do curso de Sistemas de Informação e do CEFET/RJ. Use os links abaixo para consulta ou download.',
+	'intro_default' => 'Projeto pedagógico, regulamentos, resoluções e arquivos oficiais do curso de Sistemas de Informação e da UFCIRJ. Use os links abaixo para consulta ou download.',
 
-	'notice' => 'Documentos do curso devem refletir a versão vigente aprovada pela coordenação e pelos órgãos colegiados. Em caso de divergência, prevalece o texto oficial publicado pelo CEFET/RJ.',
+	'notice' => 'Documentos do curso devem refletir a versão vigente aprovada pela coordenação e pelos órgãos colegiados. Em caso de divergência, prevalece o texto oficial publicado pela UFCIRJ.',
 
 	'editorial_group' => array(
 		'title' => 'Comunicados e publicações do curso',
@@ -60,11 +60,11 @@ return array(
 		),
 		array(
 			'id'    => 'transparencia',
-			'title' => 'Transparência e documentos do CEFET/RJ',
+			'title' => 'Transparência e documentos da UFCIRJ',
 			'intro' => 'Resoluções, portarias e demais publicações oficiais no portal da instituição.',
 			'items' => array(
 				array(
-					'title'       => 'Documentos institucionais do CEFET/RJ',
+					'title'       => 'Documentos institucionais da UFCIRJ',
 					'description' => 'Índice central de documentos, resoluções e publicações oficiais.',
 					'url'         => 'https://www.cefet-rj.br/index.php/documentos-institucionais',
 					'external'    => true,
@@ -75,7 +75,7 @@ return array(
 					'description' => 'Informações públicas conforme legislação de transparência.',
 					'url'         => 'https://www.cefet-rj.br/index.php/acesso-a-informacao/transparencia-e-prestacao-de-contas',
 					'external'    => true,
-					'meta'        => 'CEFET/RJ',
+					'meta'        => 'UFCIRJ',
 				),
 			),
 		),

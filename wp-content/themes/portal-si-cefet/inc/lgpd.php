@@ -22,7 +22,7 @@ function portal_si_privacidade_default_content() {
 	ob_start();
 	?>
 	<h2><?php esc_html_e( 'Quem somos', 'portal-si-cefet' ); ?></h2>
-	<p><?php esc_html_e( 'Este portal é mantido pela coordenação do curso de Bacharelado em Sistemas de Informação do CEFET/RJ — Campus Maria da Graça.', 'portal-si-cefet' ); ?></p>
+	<p><?php esc_html_e( 'Este portal é mantido pela coordenação do curso de Bacharelado em Sistemas de Informação da UFCIRJ — Campus Maria da Graça.', 'portal-si-cefet' ); ?></p>
 
 	<h2><?php esc_html_e( 'Quais dados podemos receber', 'portal-si-cefet' ); ?></h2>
 	<p><?php esc_html_e( 'Se você usar o formulário de contato, recebemos apenas o que você digitar: nome, e-mail, assunto e mensagem.', 'portal-si-cefet' ); ?></p>

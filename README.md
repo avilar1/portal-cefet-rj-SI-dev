@@ -1,6 +1,6 @@
-# Portal SI CEFET/RJ — ambiente e tema (WordPress)
+# Portal SI UFCIRJ — ambiente e tema (WordPress)
 
-Repositório da **Fábrica de Software** do curso de **Sistemas de Informação** (CEFET/RJ — Campus Maria da Graça).
+Repositório da **Fábrica de Software** do curso de **Sistemas de Informação** (UFCIRJ — Campus Maria da Graça; pasta do tema permanece `portal-si-cefet`).
 
 Portal institucional em **WordPress** com tema próprio `portal-si-cefet`, identidade alinhada ao **Design System do Governo Federal (gov.br)** e escopo definido na **Análise de Requisitos** do projeto.
 
@@ -122,7 +122,7 @@ projeto/
 6. No painel (`/wp-admin`):
    - **Links permanentes:** “Nome do post”
    - **Fuso:** São Paulo
-   - **Aparência → Temas:** ativar **Portal SI CEFET/RJ**
+   - **Aparência → Temas:** ativar **Portal SI UFCIRJ**
 7. Uma visita ao **wp-admin** como Administrador dispara os seeds (páginas, menus, conteúdo de exemplo).
 8. Criar utilizador **Editor** para testar notícias — [`WORDPRESS-REDAÇÃO-E-PAPÉIS.txt`](WORDPRESS-REDAÇÃO-E-PAPÉIS.txt).
 

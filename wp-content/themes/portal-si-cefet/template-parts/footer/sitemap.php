@@ -29,7 +29,17 @@ $columns = portal_si_footer_sitemap_columns();
 		</div>
 
 		<div class="portal-footer-sitemap__brand">
-			<p class="portal-footer-sitemap__logo">CEFET/RJ</p>
+			<p class="portal-footer-sitemap__logo">
+				<?php
+				portal_si_the_ufcirj_logo(
+					array(
+						'class'   => 'portal-footer-sitemap__ufcirj',
+						'alt'     => __( 'UFCIRJ', 'portal-si-cefet' ),
+						'variant' => 'mark-on-dark',
+					)
+				);
+				?>
+			</p>
 			<p class="portal-footer-sitemap__course"><?php esc_html_e( 'Curso de Sistemas de Informação', 'portal-si-cefet' ); ?></p>
 			<?php get_template_part( 'template-parts/footer/contact-summary' ); ?>
 			<ul class="portal-footer-sitemap__social" aria-label="<?php esc_attr_e( 'Redes sociais institucionais', 'portal-si-cefet' ); ?>">

@@ -20,5 +20,13 @@ $intro = isset( $args['intro'] ) ? (string) $args['intro'] : portal_si_instituci
 			</p>
 		<?php endif; ?>
 	</div>
-	<?php portal_si_the_logo( array( 'class' => 'portal-inst-zona-a__logo' ) ); ?>
+	<?php
+	portal_si_the_logo(
+		array(
+			'class'   => 'portal-inst-zona-a__logo',
+			'alt'     => __( 'Bacharelado em Sistemas de Informação', 'portal-si-cefet' ),
+			'variant' => 'horizontal',
+		)
+	);
+	?>
 </header>

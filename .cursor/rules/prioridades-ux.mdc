@@ -12,7 +12,7 @@ Evidência e roteiro: `docs/guia-ux-avaliacao.md`. As doze heurísticas continua
 - **Volta clara (H3).** De qualquer página dá para voltar à anterior e à home (breadcrumb e link). Atalho sem caminho de volta não conta.
 - **Atalho visível (H7).** Acesso rápido aos destinos frequentes, com busca e menu principal no mesmo shell.
 - **Linguagem cidadã (H2).** Sem juridiquês. Sigla explicada na primeira ocorrência.
-- **Órgão reconhecível (H12).** CEFET/RJ — Campus Maria da Graça, contato humano e link externo identificado. Imagem quebrada e visual incompleto derrubam a confiança mesmo com HTTPS.
+- **Órgão reconhecível (H12).** UFCIRJ — Campus Maria da Graça, contato humano e link externo identificado. Imagem quebrada e visual incompleto derrubam a confiança mesmo com HTTPS.
 - **Celular e contraste (H11).** A página funciona no telefone; não é o desktop reduzido. Contraste suficiente e informação que não dependa só de cor.
 - **Ajuda encontrável (H10).** Orientação curta localizável a partir da tarefa. Foi o ponto mais fraco deste portal na avaliação.
 - **Incompleto anunciado.** Página ou seção sem conteúdo usa `template-parts/shared/coming-soon.php` (selo, o que falta, contato). Não apresente link em construção como serviço pronto.

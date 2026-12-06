@@ -1,6 +1,6 @@
 <?php
 /**
- * Links oficiais CEFET/RJ.
+ * Links oficiais UFCIRJ.
  *
  * @package Portal_SI_CEFET
  */

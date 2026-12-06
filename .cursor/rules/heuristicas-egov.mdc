@@ -19,4 +19,4 @@ Checklist completo: `docs/referencias/heuristicas_governo_eletronico.md`. O que 
 - **H9 — Recuperar erro:** mensagem clara, perto da causa, dizendo como corrigir.
 - **H10 — Ajuda:** texto curto onde a tarefa não é óbvia; ajuda não substitui rótulo claro.
 - **H11 — Acessibilidade:** contraste, texto alternativo, informação que não dependa só de cor, uso por teclado e leitor de tela, `prefers-reduced-motion`.
-- **H12 — Confiança:** CEFET/RJ — Campus Maria da Graça identificável; contato oficial; link externo identificado; sem publicidade.
+- **H12 — Confiança:** UFCIRJ — Campus Maria da Graça identificável; contato oficial; link externo identificado; sem publicidade.

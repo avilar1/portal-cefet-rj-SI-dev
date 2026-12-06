@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<div class="menu-panel">
 			<div class="menu-header">
 				<div class="menu-title">
-					<span><?php esc_html_e( 'Sistemas de Informação — CEFET/RJ', 'portal-si-cefet' ); ?></span>
+					<span><?php esc_html_e( 'Sistemas de Informação — UFCIRJ', 'portal-si-cefet' ); ?></span>
 				</div>
 				<div class="menu-close">
 					<button class="br-button circle" type="button" aria-label="<?php esc_attr_e( 'Fechar o menu', 'portal-si-cefet' ); ?>" data-dismiss="menu">

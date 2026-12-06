@@ -77,7 +77,7 @@ WordPress fica em `http://<IP-DA-VM>:8080` até configurar o proxy HTTPS.
 4. No wp-admin:
    - **Links permanentes:** Nome do post
    - **Fuso horário:** São Paulo
-   - **Aparência → Temas:** ativar **Portal SI CEFET/RJ**
+   - **Aparência → Temas:** ativar **Portal SI UFCIRJ**
 5. Visitar o wp-admin dispara os *seeds* (páginas, menus, conteúdo de exemplo)
 
 ### 1.5 Plugins recomendados

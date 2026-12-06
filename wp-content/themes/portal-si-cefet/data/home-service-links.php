@@ -4,7 +4,7 @@
  *
  * RF22: serviços externos (Área do Aluno, Professor, Chamados).
  * Mantidos no portal: Grade Curricular e Calendário Acadêmico (páginas internas).
- * Extra: Estágio — Campus Maria da Graça (CEFET/RJ).
+ * Extra: Estágio — Campus Maria da Graça (UFCIRJ).
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -31,7 +31,7 @@ return array(
 	array(
 		'icon'        => 'graduation',
 		'title'       => 'Área do Aluno',
-		'description' => 'Portal acadêmico do CEFET/RJ',
+		'description' => 'Portal acadêmico da UFCIRJ',
 		'url'         => 'https://alunos.cefet-rj.br/',
 		'external'    => true,
 	),
@@ -45,7 +45,7 @@ return array(
 	array(
 		'icon'        => 'ticket',
 		'title'       => 'Abertura de Chamados',
-		'description' => 'Central de suporte do CEFET/RJ',
+		'description' => 'Central de suporte da UFCIRJ',
 		'url'         => 'https://chamados.cefet-rj.br/index.php',
 		'external'    => true,
 	),

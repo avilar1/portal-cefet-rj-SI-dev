@@ -11,11 +11,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="portal-footer-legal__inner">
 		<div class="portal-footer-legal__brand">
 			<span class="portal-footer-legal__logo">
-				<?php portal_si_the_logo( array( 'alt' => __( 'Sistemas de Informação — CEFET/RJ', 'portal-si-cefet' ) ) ); ?>
+				<?php
+				portal_si_the_logo(
+					array(
+						'alt'     => __( 'Bacharelado em Sistemas de Informação — UFCIRJ', 'portal-si-cefet' ),
+						'variant' => 'mark',
+					)
+				);
+				?>
 			</span>
 			<p class="portal-footer-legal__copy">
 				&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?>
-				<?php esc_html_e( 'CEFET/RJ — Todos os direitos reservados', 'portal-si-cefet' ); ?>
+				<?php esc_html_e( 'UFCIRJ — Todos os direitos reservados', 'portal-si-cefet' ); ?>
 			</p>
 		</div>
 		<ul class="portal-footer-legal__links">

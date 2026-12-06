@@ -70,6 +70,19 @@
 .portal-top-banner__brand {
 	font-weight: 700;
 	text-decoration: none;
+	line-height: 0;
+}
+
+.portal-top-banner__ufcirj {
+	display: block;
+	height: 1.65rem;
+	width: auto;
+}
+
+.portal-br-header__ufcirj {
+	display: block;
+	height: 1.75rem;
+	width: auto;
 }
 
 .portal-top-banner__gov-list {
@@ -175,7 +188,7 @@
 .portal-main-nav__brand-icon {
 	flex-shrink: 0;
 	line-height: 0;
-	padding: 0.25rem 0.35rem;
+	padding: 0.2rem;
 	background: #fff;
 	border-radius: 4px;
 }
@@ -183,7 +196,7 @@
 .portal-main-nav__brand-icon img {
 	display: block;
 	width: auto;
-	height: 2rem;
+	height: 2.25rem;
 }
 
 .portal-main-nav__brand-text {
@@ -196,6 +209,16 @@
 	font-family: var(--font-heading);
 	font-size: 1.125rem;
 	font-weight: 700;
+}
+
+.portal-main-nav__brand-name--logo {
+	line-height: 0;
+}
+
+.portal-main-nav__ufcirj {
+	display: block;
+	height: 1.75rem;
+	width: auto;
 }
 
 .portal-main-nav__brand-tagline {
@@ -695,10 +718,14 @@
 }
 
 .portal-footer-sitemap__logo {
-	margin: 0 0 0.25rem;
-	font-family: var(--font-heading);
-	font-size: 1.25rem;
-	font-weight: 700;
+	margin: 0 0 0.5rem;
+	line-height: 0;
+}
+
+.portal-footer-sitemap__ufcirj {
+	display: block;
+	height: 2.5rem;
+	width: auto;
 }
 
 .portal-footer-sitemap__course {

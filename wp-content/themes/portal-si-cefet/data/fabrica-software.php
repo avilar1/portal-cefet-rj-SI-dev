@@ -34,7 +34,7 @@ return array(
 
 	'mission' => array(
 		'title' => 'Missão',
-		'text'  => 'A Fábrica de Software é a disciplina em que o curso de Sistemas de Informação do CEFET/RJ conecta formação prática à comunidade: estudantes atuam como uma equipe de desenvolvimento orientada por professores, atendendo demandas de parceiros externos com o mesmo rigor de um projeto real — dentro de um contexto acadêmico, com cronograma vinculado ao semestre letivo e entregas progressivas.',
+		'text'  => 'A Fábrica de Software é a disciplina em que o curso de Sistemas de Informação da UFCIRJ conecta formação prática à comunidade: estudantes atuam como uma equipe de desenvolvimento orientada por professores, atendendo demandas de parceiros externos com o mesmo rigor de um projeto real — dentro de um contexto acadêmico, com cronograma vinculado ao semestre letivo e entregas progressivas.',
 	),
 
 	'methodology' => array(

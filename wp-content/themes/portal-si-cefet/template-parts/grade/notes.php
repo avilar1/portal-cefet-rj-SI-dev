@@ -64,7 +64,7 @@ if ( empty( $notes ) && empty( $source ) && ! $transicao ) {
 			if ( ! empty( $source['plans_url'] ) ) :
 				?>
 				<a href="<?php echo esc_url( (string) $source['plans_url'] ); ?>" target="_blank" rel="noopener noreferrer">
-					<?php esc_html_e( 'Acessar página do curso no CEFET/RJ', 'portal-si-cefet' ); ?>
+					<?php esc_html_e( 'Acessar página do curso na UFCIRJ', 'portal-si-cefet' ); ?>
 					<span class="screen-reader-text"><?php esc_html_e( '(abre em nova aba)', 'portal-si-cefet' ); ?></span>
 				</a>
 			<?php endif; ?>

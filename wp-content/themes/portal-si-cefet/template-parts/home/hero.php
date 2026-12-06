@@ -13,7 +13,7 @@ $hero_bg = get_template_directory_uri() . '/assets/images/mariadagraca.jpg';
 	<div
 		class="portal-hero__media"
 		role="img"
-		aria-label="<?php esc_attr_e( 'Campus Maria da Graça do CEFET/RJ', 'portal-si-cefet' ); ?>"
+		aria-label="<?php esc_attr_e( 'Campus Maria da Graça da UFCIRJ', 'portal-si-cefet' ); ?>"
 		style="background-image: url('<?php echo esc_url( $hero_bg ); ?>');"
 	></div>
 	<div class="portal-hero__overlay" aria-hidden="true"></div>
@@ -22,7 +22,7 @@ $hero_bg = get_template_directory_uri() . '/assets/images/mariadagraca.jpg';
 			<?php esc_html_e( 'Sistemas de Informação', 'portal-si-cefet' ); ?>
 		</h1>
 		<p class="portal-hero__campus">
-			<?php esc_html_e( 'CEFET/RJ — Campus Maria da Graça', 'portal-si-cefet' ); ?>
+			<?php esc_html_e( 'UFCIRJ — Campus Maria da Graça', 'portal-si-cefet' ); ?>
 		</p>
 		<p class="portal-hero__description">
 			<?php esc_html_e( 'Forme-se em uma das instituições mais prestigiadas do Rio de Janeiro. Graduação gratuita e de qualidade com alto índice de empregabilidade.', 'portal-si-cefet' ); ?>

@@ -14,7 +14,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<?php portal_si_the_logo(); ?>
 			</span>
 			<span class="portal-main-nav__brand-text">
-				<span class="portal-main-nav__brand-name">CEFET/RJ</span>
+				<span class="portal-main-nav__brand-name portal-main-nav__brand-name--logo" aria-hidden="true">
+					<?php
+					portal_si_the_ufcirj_logo(
+						array(
+							'class'   => 'portal-main-nav__ufcirj',
+							'alt'     => '',
+							'variant' => 'mark-on-dark',
+						)
+					);
+					?>
+				</span>
 				<span class="portal-main-nav__brand-tagline"><?php esc_html_e( 'Sistemas de Informação', 'portal-si-cefet' ); ?></span>
 			</span>
 			<span class="screen-reader-text"><?php bloginfo( 'name' ); ?></span>

@@ -127,7 +127,7 @@ Ver [`DEPLOY.md`](DEPLOY.md) — secção *Ajustar URLs no WordPress* (`wp searc
 - [ ] Páginas e menus
 - [ ] PDFs do calendário / documentos institucionais
 - [ ] Professores e projetos fábrica (CPTs)
-- [ ] Tema **Portal SI CEFET/RJ** ativo
+- [ ] Tema **Portal SI UFCIRJ** ativo
 
 ---
 

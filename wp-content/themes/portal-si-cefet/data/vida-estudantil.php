@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return array(
-	'intro' => 'Auxílios, bolsas e serviços de apoio para quem estuda Sistemas de Informação no CEFET/RJ, Campus Maria da Graça. Valores, prazos e regras estão sempre no edital de cada programa.',
+	'intro' => 'Auxílios, bolsas e serviços de apoio para quem estuda Sistemas de Informação na UFCIRJ, Campus Maria da Graça. Valores, prazos e regras estão sempre no edital de cada programa.',
 
 	'categories' => array(
 		'auxilio' => 'Auxílio financeiro',
@@ -39,7 +39,7 @@ return array(
 			'category'    => 'bolsa',
 			'title'       => 'Iniciação científica',
 			'description' => 'Participe de um projeto de pesquisa com um professor orientador. Procure um docente do curso que tenha projeto aberto.',
-			'link_label'  => 'Iniciação científica no CEFET/RJ',
+			'link_label'  => 'Iniciação científica na UFCIRJ',
 			'url'         => 'https://www.cefet-rj.br/index.php/depes/223-depes/8782-iniciacao-cientifica',
 		),
 		array(

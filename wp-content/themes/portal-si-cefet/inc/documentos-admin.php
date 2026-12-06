@@ -263,7 +263,7 @@ function portal_si_documentos_render_meta_box( $post ) {
 	$kinds = portal_si_documentos_upload_kinds();
 	?>
 	<p class="portal-documentos-admin-help">
-		<?php esc_html_e( 'Use esta área para memorandos, normativos, comunicados e PDFs enviados à comunidade (ex.: orientação sobre mudança de grade). Os links fixos do CEFET/RJ continuam definidos pelo tema — não é preciso alterar código.', 'portal-si-cefet' ); ?>
+		<?php esc_html_e( 'Use esta área para memorandos, normativos, comunicados e PDFs enviados à comunidade (ex.: orientação sobre mudança de grade). Os links fixos da UFCIRJ continuam definidos pelo tema — não é preciso alterar código.', 'portal-si-cefet' ); ?>
 	</p>
 	<p>
 		<button type="button" class="button button-secondary" id="portal_si_doc_add_row">

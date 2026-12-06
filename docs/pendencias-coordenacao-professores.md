@@ -33,10 +33,10 @@ Marque cada item como **enviado**, **parcial** ou **ainda não temos**.
 
 | # | O que precisamos | Formato |
 |---|------------------|---------|
-| 2.1 | **Nome oficial** do curso/instituição a exibir no portal | Texto aprovado |
-| 2.2 | **Sigla** e como citar (ex.: UFCIRJ, Universidade…) | Texto aprovado |
-| 2.3 | **Logo** oficial (PNG/SVG, fundo transparente se houver) e versão para fundo escuro, se existir | Arquivo(s) |
-| 2.4 | **Brasão / marca** complementar, se houver | Arquivo(s) |
+| 2.1 | **Nome oficial** do curso/instituição a exibir no portal | **Recebido:** UFCIRJ (Universidade Federal de Ciência e Inovação do Rio de Janeiro); curso permanece Sistemas de Informação |
+| 2.2 | **Sigla** e como citar (ex.: UFCIRJ, Universidade…) | **Recebido:** preferir UFCIRJ; UFCI permitido quando conveniente no chrome curto |
+| 2.3 | **Logo** oficial (PNG/SVG, fundo transparente se houver) e versão para fundo escuro, se existir | **Recebido:** logo do **curso** (BSI) + marca-mãe **UFCIRJ** (PNGs oficiais DPROV / Manual v1.0) no tema 0.9.1 |
+| 2.4 | **Brasão / marca** complementar, se houver | Campus MG disponível nos assets (`ufcirj-campus-mg*.png`); uso opcional |
 | 2.5 | Domínio de **e-mail** e telefones oficiais novos (coordenação, vice, curso) | Lista |
 | 2.6 | URL oficial da página legada / institucional a apontar (se mudar) | Link |
 | 2.7 | Textos que **não** podem mais citar CEFET/RJ (ou o que permanece transitório) | Orientação por escrito |

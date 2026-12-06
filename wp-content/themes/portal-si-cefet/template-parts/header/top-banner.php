@@ -18,7 +18,15 @@ $govbr_logo = 'https://www.gov.br/ds/assets/img/govbr-logo.png';
 			</a>
 			<span class="portal-top-banner__divider" aria-hidden="true"></span>
 			<a class="portal-top-banner__brand" href="https://www.cefet-rj.br/" rel="noopener noreferrer" target="_blank">
-				<?php esc_html_e( 'CEFET/RJ', 'portal-si-cefet' ); ?>
+				<?php
+				portal_si_the_ufcirj_logo(
+					array(
+						'class'   => 'portal-top-banner__ufcirj',
+						'alt'     => __( 'UFCIRJ — Universidade Federal de Ciência e Inovação do Rio de Janeiro', 'portal-si-cefet' ),
+						'variant' => 'mark-on-dark',
+					)
+				);
+				?>
 				<span class="screen-reader-text"><?php esc_html_e( '(abre em nova aba)', 'portal-si-cefet' ); ?></span>
 			</a>
 		</div>

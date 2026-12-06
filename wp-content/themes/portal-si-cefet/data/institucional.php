@@ -13,7 +13,7 @@ return array(
 	/** Zonas ativas: a, b, c, d, e */
 	'zones'          => array( 'a', 'b', 'c' ),
 
-	'intro_default'  => 'Conheça o Curso de Sistemas de Informação do CEFET/RJ — sua estrutura acadêmica, corpo docente, formas de ingresso e vida estudantil. Navegue pelas seções abaixo.',
+	'intro_default'  => 'Conheça o Curso de Sistemas de Informação da UFCIRJ — sua estrutura acadêmica, corpo docente, formas de ingresso e vida estudantil. Navegue pelas seções abaixo.',
 
 	'zona_b'         => array(
 		'heading' => 'Explore o Institucional',
@@ -95,7 +95,7 @@ return array(
 
 	'zona_c'         => array(
 		'title'      => 'Pronto para ingressar?',
-		'text'       => 'O curso de Sistemas de Informação do CEFET/RJ é gratuito, com formação sólida em tecnologia e integração com projetos reais. Confira como ingressar e comece sua trajetória no campus Maria da Graça.',
+		'text'       => 'O curso de Sistemas de Informação da UFCIRJ é gratuito, com formação sólida em tecnologia e integração com projetos reais. Confira como ingressar e comece sua trajetória no campus Maria da Graça.',
 		'cta_slug'   => 'ingresso',
 		'cta_label'  => 'Como ingressar',
 		'icon'       => 'graduation',

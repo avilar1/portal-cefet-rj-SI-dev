@@ -1,6 +1,6 @@
 <?php
 /**
- * Aviso — fonte oficial CEFET/RJ.
+ * Aviso — fonte oficial UFCIRJ.
  *
  * @package Portal_SI_CEFET
  */
@@ -34,10 +34,10 @@ $edition = isset( $config['edition'] ) && is_array( $config['edition'] ) ? $conf
 		if ( ! empty( $edition['detail'] ) ) {
 			echo esc_html( (string) $edition['detail'] ) . ' ';
 		}
-		esc_html_e( 'Chamadas, listas de convocados e prazos de matrícula são atualizados somente na página oficial do CEFET/RJ.', 'portal-si-cefet' );
+		esc_html_e( 'Chamadas, listas de convocados e prazos de matrícula são atualizados somente na página oficial da UFCIRJ.', 'portal-si-cefet' );
 		?>
 		<a href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener noreferrer">
-			<?php esc_html_e( 'Abrir avisos e convocações no site do CEFET/RJ', 'portal-si-cefet' ); ?>
+			<?php esc_html_e( 'Abrir avisos e convocações no site da UFCIRJ', 'portal-si-cefet' ); ?>
 			<span aria-hidden="true"> ↗</span>
 			<span class="screen-reader-text"><?php esc_html_e( '(abre em nova aba)', 'portal-si-cefet' ); ?></span>
 		</a>

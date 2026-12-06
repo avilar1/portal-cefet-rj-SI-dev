@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 define( 'PORTAL_SI_SOBRE_SLUG', 'sobre-o-curso' );
-define( 'PORTAL_SI_SOBRE_CONTENT_SEEDED_OPTION', 'portal_si_sobre_content_seeded_v1' );
+define( 'PORTAL_SI_SOBRE_CONTENT_SEEDED_OPTION', 'portal_si_sobre_content_seeded_v2' );
 
 /** Marcador HTML no conteúdo — insere a navegação por âncoras (Zona D). */
 define( 'PORTAL_SI_SOBRE_NAV_MARKER', '<!-- portal-sobre-nav -->' );
@@ -122,13 +122,13 @@ function portal_si_sobre_default_post_content() {
 		<h2 class="portal-sobre-section__title portal-sobre-section__title--plain"><?php esc_html_e( 'Bem-vindo ao curso de Sistemas de Informação', 'portal-si-cefet' ); ?></h2>
 		<div class="portal-sobre-carta__grid">
 			<div class="portal-sobre-carta__text">
-				<p><?php esc_html_e( 'O Curso de Sistemas de Informação do CEFET/RJ foi criado para atender à crescente demanda por profissionais qualificados na área de tecnologia da informação. Nossa formação integra teoria e prática, preparando você para os desafios do mercado de trabalho.', 'portal-si-cefet' ); ?></p>
+				<p><?php esc_html_e( 'O Curso de Sistemas de Informação do CEFET/RJ foi criado para atender à crescente demanda por profissionais qualificados na área de tecnologia da informação. Hoje, na UFCIRJ, nossa formação integra teoria e prática, preparando você para os desafios do mercado de trabalho.', 'portal-si-cefet' ); ?></p>
 				<p><?php esc_html_e( 'Com infraestrutura moderna, corpo docente experiente e forte conexão com o setor produtivo, oferecemos um ambiente propício ao desenvolvimento acadêmico e profissional. A Fábrica de Software e os projetos de pesquisa e extensão complementam a formação em sala de aula.', 'portal-si-cefet' ); ?></p>
 				<p><?php esc_html_e( 'Convidamos você a conhecer nossa história, objetivos e equipe nesta página — e a explorar o portal para descobrir tudo o que o curso pode oferecer.', 'portal-si-cefet' ); ?></p>
 				<p class="portal-sobre-carta__sign"><?php esc_html_e( 'Coordenação do curso de Sistemas de Informação', 'portal-si-cefet' ); ?></p>
 			</div>
 			<figure class="portal-sobre-carta__media">
-				<img src="<?php echo esc_url( $img ); ?>" alt="<?php esc_attr_e( 'Estudantes no ambiente acadêmico do CEFET/RJ', 'portal-si-cefet' ); ?>" width="480" height="360" loading="lazy" />
+				<img src="<?php echo esc_url( $img ); ?>" alt="<?php esc_attr_e( 'Estudantes no ambiente acadêmico da UFCIRJ', 'portal-si-cefet' ); ?>" width="480" height="360" loading="lazy" />
 			</figure>
 		</div>
 	</section>
@@ -137,7 +137,7 @@ function portal_si_sobre_default_post_content() {
 
 	<section id="historico" class="portal-sobre-section">
 		<h2 class="portal-sobre-section__title"><?php esc_html_e( 'Histórico', 'portal-si-cefet' ); ?></h2>
-		<p><?php esc_html_e( 'O curso de Sistemas de Informação do CEFET/RJ foi criado em resposta à demanda crescente por profissionais qualificados na área de tecnologia da informação. Desde sua fundação, o curso tem se destacado pela excelência acadêmica e pela formação de profissionais altamente capacitados.', 'portal-si-cefet' ); ?></p>
+		<p><?php esc_html_e( 'O curso de Sistemas de Informação do CEFET/RJ foi criado em resposta à demanda crescente por profissionais qualificados na área de tecnologia da informação. Desde sua fundação — e agora na UFCIRJ — o curso tem se destacado pela excelência acadêmica e pela formação de profissionais altamente capacitados.', 'portal-si-cefet' ); ?></p>
 		<aside class="portal-sobre-highlight">
 			<h3 class="portal-sobre-highlight__title"><?php esc_html_e( 'Marcos importantes', 'portal-si-cefet' ); ?></h3>
 			<ul class="portal-sobre-timeline">
@@ -198,7 +198,7 @@ function portal_si_sobre_default_post_content() {
 			?>
 			</p>
 		</div>
-		<p><?php esc_html_e( 'O egresso do curso de Sistemas de Informação do CEFET/RJ é um profissional versátil, preparado para atuar em diversos segmentos do mercado de TI, desde desenvolvimento de software até gestão de projetos e consultoria.', 'portal-si-cefet' ); ?></p>
+		<p><?php esc_html_e( 'O egresso do curso de Sistemas de Informação da UFCIRJ é um profissional versátil, preparado para atuar em diversos segmentos do mercado de TI, desde desenvolvimento de software até gestão de projetos e consultoria.', 'portal-si-cefet' ); ?></p>
 		<h3 class="portal-sobre-section__subtitle"><?php esc_html_e( 'Áreas de atuação', 'portal-si-cefet' ); ?></h3>
 		<div class="portal-sobre-areas-grid">
 			<div class="portal-sobre-areas-card">
@@ -290,7 +290,36 @@ function portal_si_sobre_icon_person() {
 }
 
 /**
+ * Intro canónica do tema (sempre de data/, sem ler excerpt do WP).
+ *
+ * @return string
+ */
+function portal_si_sobre_intro_default() {
+	$config = portal_si_sobre_config();
+	return isset( $config['intro_default'] ) ? (string) $config['intro_default'] : '';
+}
+
+/**
+ * Conteúdo seed legado (pré-UFCIRJ) ainda sem a ponte «Hoje, na UFCIRJ».
+ *
+ * @param string $content HTML da página.
+ * @return bool
+ */
+function portal_si_sobre_content_is_legacy_cefet( $content ) {
+	$content = (string) $content;
+	if ( '' === trim( $content ) ) {
+		return false;
+	}
+	$has_old = false !== stripos( $content, 'do CEFET/RJ foi criado para atender' );
+	$has_new = false !== stripos( $content, 'Hoje, na UFCIRJ' );
+	return $has_old && ! $has_new;
+}
+
+/**
  * Garante página, excerpt e conteúdo seed.
+ *
+ * Deploy novo (BD vazia): grava intro + HTML com nomenclatura UFCIRJ.
+ * Instância já seedada com texto CEFET no presente: migração única (opção v2).
  */
 function portal_si_ensure_sobre_page() {
 	$page_id = portal_si_get_page_id_by_slug( PORTAL_SI_SOBRE_SLUG );
@@ -312,14 +341,16 @@ function portal_si_ensure_sobre_page() {
 		);
 	}
 
-	$intro = portal_si_sobre_intro();
-	if ( $intro ) {
-		$page = get_post( $page_id );
-		if ( $page && '' === trim( $page->post_excerpt ) ) {
+	$intro_default = portal_si_sobre_intro_default();
+	$page          = get_post( $page_id );
+	if ( $page && $intro_default ) {
+		$excerpt = trim( (string) $page->post_excerpt );
+		// Hero não deve citar CEFET no presente; excerpt legado ou vazio → intro do tema.
+		if ( '' === $excerpt || false !== stripos( $excerpt, 'CEFET' ) ) {
 			wp_update_post(
 				array(
 					'ID'           => $page_id,
-					'post_excerpt' => $intro,
+					'post_excerpt' => $intro_default,
 				)
 			);
 		}
@@ -327,13 +358,16 @@ function portal_si_ensure_sobre_page() {
 
 	if ( ! get_option( PORTAL_SI_SOBRE_CONTENT_SEEDED_OPTION ) ) {
 		$page = get_post( $page_id );
-		if ( $page && '' === trim( $page->post_content ) ) {
-			wp_update_post(
-				array(
-					'ID'           => $page_id,
-					'post_content' => portal_si_sobre_default_post_content(),
-				)
-			);
+		if ( $page ) {
+			$content = (string) $page->post_content;
+			if ( '' === trim( $content ) || portal_si_sobre_content_is_legacy_cefet( $content ) ) {
+				wp_update_post(
+					array(
+						'ID'           => $page_id,
+						'post_content' => portal_si_sobre_default_post_content(),
+					)
+				);
+			}
 		}
 		update_option( PORTAL_SI_SOBRE_CONTENT_SEEDED_OPTION, 1 );
 	}

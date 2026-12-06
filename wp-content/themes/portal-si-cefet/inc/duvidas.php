@@ -28,7 +28,7 @@ function portal_si_duvidas_items() {
 		array(
 			'id'         => 'ingressar',
 			'question'   => __( 'Como ingressar no curso?', 'portal-si-cefet' ),
-			'answer'     => __( 'O ingresso é pelo SISU, com a nota do ENEM. A página Ingresso reúne o passo a passo, os documentos e os links oficiais do CEFET/RJ e do MEC.', 'portal-si-cefet' ),
+			'answer'     => __( 'O ingresso é pelo SISU, com a nota do ENEM. A página Ingresso reúne o passo a passo, os documentos e os links oficiais da UFCIRJ e do MEC.', 'portal-si-cefet' ),
 			'url'        => $ingresso,
 			'link_label' => __( 'Ver como ingressar', 'portal-si-cefet' ),
 		),
@@ -56,7 +56,7 @@ function portal_si_duvidas_items() {
 		array(
 			'id'         => 'link-externo',
 			'question'   => __( 'O que significa um link que abre outro site?', 'portal-si-cefet' ),
-			'answer'     => __( 'No acesso rápido da página inicial, Área do Aluno, Área do Professor, Chamados e Estágio abrem um site do CEFET/RJ em outra aba. O endereço deixa de ser o deste portal.', 'portal-si-cefet' ),
+			'answer'     => __( 'No acesso rápido da página inicial, Área do Aluno, Área do Professor, Chamados e Estágio abrem um site da UFCIRJ em outra aba. O endereço deixa de ser o deste portal.', 'portal-si-cefet' ),
 			'url'        => home_url( '/#portal-service-links-title' ),
 			'link_label' => __( 'Ver o acesso rápido', 'portal-si-cefet' ),
 		),

@@ -18,7 +18,7 @@ if ( empty( $sections ) ) {
 	<div class="portal-sobre-anchor-wrap__inner">
 		<p class="portal-sobre-anchor-wrap__context">
 			<?php esc_html_e( 'Coordenação do curso de Sistemas de Informação', 'portal-si-cefet' ); ?><br />
-			<?php esc_html_e( 'CEFET/RJ — Campus Maria da Graça', 'portal-si-cefet' ); ?>
+			<?php esc_html_e( 'UFCIRJ — Campus Maria da Graça', 'portal-si-cefet' ); ?>
 		</p>
 		<nav class="portal-sobre-anchor-nav" aria-label="<?php esc_attr_e( 'Nesta página', 'portal-si-cefet' ); ?>">
 			<ul class="portal-sobre-anchor-nav__list">

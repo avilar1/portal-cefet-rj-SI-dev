@@ -2,7 +2,7 @@
 /**
  * Contato — RF27, RF29.
  *
- * Dados alinhados à página oficial do curso no CEFET/RJ (campus Maria da Graça):
+ * Dados alinhados à página oficial do curso na UFCIRJ (campus Maria da Graça):
  * https://www.cefet-rj.br/index.php/bacharelado-em-sistemas-de-informacao-maria-da-graca
  *
  * Coordenação e horários editáveis na caixa da página Contato no wp-admin.
@@ -53,14 +53,14 @@ return array(
 				'external'    => true,
 			),
 			array(
-				'label'       => 'Site institucional CEFET/RJ',
+				'label'       => 'Site institucional UFCIRJ',
 				'description' => 'Informações gerais da instituição',
 				'url'         => 'https://www.cefet-rj.br/',
 				'external'    => true,
 			),
 			array(
 				'label'       => 'Página oficial do curso (legado)',
-				'description' => 'Referência institucional no portal CEFET/RJ',
+				'description' => 'Referência institucional no portal da UFCIRJ',
 				'url'         => 'https://www.cefet-rj.br/index.php/bacharelado-em-sistemas-de-informacao-maria-da-graca',
 				'external'    => true,
 			),
@@ -69,9 +69,9 @@ return array(
 
 	'ouvidoria' => array(
 		'title' => 'Ouvidoria e manifestações',
-		'text'  => 'Para reclamações, sugestões ou solicitações formais à instituição, utilize a Ouvidoria do CEFET/RJ.',
+		'text'  => 'Para reclamações, sugestões ou solicitações formais à instituição, utilize a Ouvidoria da UFCIRJ.',
 		'url'   => 'https://www.cefet-rj.br/index.php/ouvidoria',
-		'label' => 'Acessar Ouvidoria CEFET/RJ',
+		'label' => 'Acessar Ouvidoria UFCIRJ',
 	),
 
 	'fabrica_partnership' => array(

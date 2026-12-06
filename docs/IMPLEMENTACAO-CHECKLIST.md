@@ -1,6 +1,6 @@
-# Checklist de implementação — Portal SI CEFET/RJ
+# Checklist de implementação — Portal SI UFCIRJ
 
-Atualizado conforme entregas da Fábrica de Software. **Tema:** `portal-si-cefet` **0.8.7+**
+Atualizado conforme entregas da Fábrica de Software. **Tema:** `portal-si-cefet` **0.9.1+** (nomenclatura UFCIRJ + logos BSI e marca-mãe UFCIRJ; pasta/text domain inalterados)
 
 Referência de requisitos: [`docs/referencias/Analise_Requisitos_Portal_SI_CefetRJ_revisado.md`](referencias/Analise_Requisitos_Portal_SI_CefetRJ_revisado.md)  
 Prioridade Alta: [`REQUISITOS-PRIORIDADE.txt`](../REQUISITOS-PRIORIDADE.txt)

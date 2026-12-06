@@ -20,12 +20,12 @@ return array(
 	'passos'    => array(
 		'Conheça os projetos em andamento nesta página e os temas de pesquisa dos professores no Corpo Docente.',
 		'Converse com o professor responsável pelo projeto e combine um plano de trabalho.',
-		'Acompanhe o edital de iniciação científica do CEFET/RJ e faça a inscrição com o orientador dentro do prazo.',
+		'Acompanhe o edital de iniciação científica da UFCIRJ e faça a inscrição com o orientador dentro do prazo.',
 		'Mantenha seu currículo Lattes atualizado: ele costuma ser exigido na inscrição.',
 	),
 	'links'     => array(
 		array(
-			'label' => 'Iniciação científica no CEFET/RJ (DEPES)',
+			'label' => 'Iniciação científica na UFCIRJ (DEPES)',
 			'url'   => 'https://www.cefet-rj.br/index.php/depes/223-depes/8782-iniciacao-cientifica',
 		),
 		array(

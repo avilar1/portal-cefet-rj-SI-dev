@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return array(
-	'intro_default' => 'O curso de Sistemas de Informação do CEFET/RJ forma profissionais para desenvolver, gerir e inovar em soluções de software. Conheça nossa trajetória, objetivos e equipe.',
+	'intro_default' => 'O curso de Sistemas de Informação da UFCIRJ forma profissionais para desenvolver, gerir e inovar em soluções de software. Conheça nossa trajetória, objetivos e equipe.',
 
 	'stats'         => array(
 		array( 'value' => '4 anos', 'label' => 'Duração do curso' ),

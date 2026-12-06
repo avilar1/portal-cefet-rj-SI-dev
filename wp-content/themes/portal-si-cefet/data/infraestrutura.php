@@ -3,7 +3,7 @@
  * Infraestrutura — RF04 (Campus Maria da Graça / curso de SI).
  *
  * Textos editáveis no excerpt da página; estrutura e links em data/.
- * Fontes: site CEFET/RJ (biblioteca, campus) e PDI institucional (laboratórios).
+ * Fontes: site da UFCIRJ (biblioteca, campus) e PDI institucional (laboratórios).
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -11,10 +11,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return array(
-	'intro_default' => 'Laboratórios, biblioteca, espaços de estudo e recursos de apoio ao curso de Sistemas de Informação no campus Maria da Graça do CEFET/RJ — instituição federal gratuita, com fácil acesso pelo metrô.',
+	'intro_default' => 'Laboratórios, biblioteca, espaços de estudo e recursos de apoio ao curso de Sistemas de Informação no campus Maria da Graça da UFCIRJ — instituição federal gratuita, com fácil acesso pelo metrô.',
 
 	'campus' => array(
-		'name'    => 'CEFET/RJ — Campus Maria da Graça',
+		'name'    => 'UFCIRJ — Campus Maria da Graça',
 		'address' => 'Rua Miguel Ângelo, 96 — Maria da Graça, Rio de Janeiro/RJ',
 		'cep'     => '20785-220',
 		'access'  => 'Ao lado da estação de metrô Maria da Graça (Linha 2). Entrada principal na Rua Miguel Ângelo e acesso pela passarela do metrô.',
@@ -23,7 +23,7 @@ return array(
 			'place_url'    => 'https://www.google.com/maps/place/CEFET%2FRJ+-+Maria+da+Gra%C3%A7a/@-22.8815,-43.3187,17z',
 			// Fallback: iframe sem API key (substitua pelo código "Incorporar mapa" do Google se quiser precisão máxima).
 			'embed_url'    => 'https://maps.google.com/maps?q=Rua+Miguel+%C3%82ngelo,+96,+Maria+da+Gra%C3%A7a,+Rio+de+Janeiro+-+RJ,+20785-220&hl=pt-BR&z=16&output=embed',
-			'iframe_title' => 'Mapa — CEFET/RJ Campus Maria da Graça',
+			'iframe_title' => 'Mapa — UFCIRJ Campus Maria da Graça',
 		),
 	),
 
@@ -82,11 +82,11 @@ return array(
 		array(
 			'id'    => 'biblioteca',
 			'title' => 'Biblioteca UnED Maria da Graça',
-			'intro' => 'A biblioteca do campus apoia a formação em Sistemas de Informação com acervo em computação, engenharias e áreas afins, além de serviços de empréstimo e consulta ao acervo integrado do CEFET/RJ.',
+			'intro' => 'A biblioteca do campus apoia a formação em Sistemas de Informação com acervo em computação, engenharias e áreas afins, além de serviços de empréstimo e consulta ao acervo integrado da UFCIRJ.',
 			'items' => array(
 				array(
 					'title'       => 'Atendimento e acervo',
-					'description' => 'Funcionamento em dias úteis, com salão de leitura e consulta ao catálogo on-line da rede de bibliotecas do CEFET/RJ.',
+					'description' => 'Funcionamento em dias úteis, com salão de leitura e consulta ao catálogo on-line da rede de bibliotecas da UFCIRJ.',
 					'bullets'     => array(
 						'Horário habitual: segunda a sexta, 8h às 17h (confirmar no site oficial)',
 						'Empréstimo, renovação e reserva via biblioteca.cefet-rj.br',
@@ -94,7 +94,7 @@ return array(
 					),
 					'link'        => array(
 						'url'   => 'https://www.cefet-rj.br/index.php/biblioteca-campus-maria-da-graca',
-						'label' => 'Página da biblioteca no CEFET/RJ',
+						'label' => 'Página da biblioteca na UFCIRJ',
 					),
 				),
 			),
@@ -116,7 +116,7 @@ return array(
 					'title'       => 'Serviços acadêmicos (SERAC-MG)',
 					'description' => 'Secretaria e registros acadêmicos do campus para matrícula, documentos, diplomas e demais procedimentos de graduação.',
 					'bullets'     => array(
-						'Solicitações via sistema de chamados do CEFET/RJ (canal oficial)',
+						'Solicitações via sistema de chamados da UFCIRJ (canal oficial)',
 						'Formulários e orientações no portal da SERAC-MG',
 					),
 					'link'        => array(
@@ -135,13 +135,13 @@ return array(
 					'title'       => 'Conectividade e TI',
 					'description' => 'Rede e serviços de tecnologia da informação institucionais para apoio às atividades acadêmicas.',
 					'bullets'     => array(
-						'Acesso à internet e sistemas do CEFET/RJ conforme políticas da instituição',
-						'Suporte via canais oficiais de TI do Cefet',
+						'Acesso à internet e sistemas da UFCIRJ conforme políticas da instituição',
+						'Suporte via canais oficiais de TI da UFCIRJ',
 					),
 				),
 				array(
 					'title'       => 'Acessibilidade',
-					'description' => 'O CEFET/RJ investe em adequações de acessibilidade nos campi, incluindo o campus Maria da Graça, conforme diagnósticos e obras do planejamento institucional (PDI).',
+					'description' => 'A UFCIRJ investe em adequações de acessibilidade nos campi, incluindo o campus Maria da Graça, conforme diagnósticos e obras do planejamento institucional (PDI).',
 					'bullets'     => array(
 						'Melhorias em circulação e apoio a pessoas com deficiência ou mobilidade reduzida',
 						'Dúvidas específicas: canais oficiais do campus e da coordenação',
@@ -153,7 +153,7 @@ return array(
 
 	'official_links' => array(
 		array(
-			'title'       => 'Campus Maria da Graça — CEFET/RJ',
+			'title'       => 'Campus Maria da Graça — UFCIRJ',
 			'description' => 'Apresentação da unidade, cursos e informações gerais.',
 			'url'         => 'https://www.cefet-rj.br/index.php/campus-maria-da-graca-historico',
 		),
@@ -163,7 +163,7 @@ return array(
 			'url'         => 'https://www.cefet-rj.br/index.php/biblioteca-campus-maria-da-graca',
 		),
 		array(
-			'title'       => 'Catálogo da biblioteca (CEFET/RJ)',
+			'title'       => 'Catálogo da biblioteca (UFCIRJ)',
 			'description' => 'Consulta, empréstimo e reserva on-line.',
 			'url'         => 'https://biblioteca.cefet-rj.br',
 		),

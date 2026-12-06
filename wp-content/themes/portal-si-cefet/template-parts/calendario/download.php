@@ -43,14 +43,14 @@ $official = isset( $config['official_page_url'] ) ? (string) $config['official_p
 					array(
 						'variant' => 'inline',
 						'badge'   => __( 'Conteúdo em breve', 'portal-si-cefet' ),
-						'message' => __( 'O PDF oficial ainda não foi anexado nesta página. Enquanto isso, consulte o link do CEFET/RJ abaixo ou a coordenação do curso.', 'portal-si-cefet' ),
+						'message' => __( 'O PDF oficial ainda não foi anexado nesta página. Enquanto isso, consulte o link da UFCIRJ abaixo ou a coordenação do curso.', 'portal-si-cefet' ),
 					)
 				);
 				?>
 			<?php endif; ?>
 			<?php if ( $official ) : ?>
 				<a class="portal-calendario-download__secondary" href="<?php echo esc_url( $official ); ?>" target="_blank" rel="noopener noreferrer">
-					<?php esc_html_e( 'Calendários no site do CEFET/RJ', 'portal-si-cefet' ); ?>
+					<?php esc_html_e( 'Calendários no site da UFCIRJ', 'portal-si-cefet' ); ?>
 					<span aria-hidden="true"> ↗</span>
 					<span class="screen-reader-text"><?php esc_html_e( '(abre em nova aba)', 'portal-si-cefet' ); ?></span>
 				</a>

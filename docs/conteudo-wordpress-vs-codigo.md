@@ -24,21 +24,23 @@ Várias páginas do tema são criadas automaticamente na primeira execução. O 
 
 | Página / módulo | Função no código | Opção na BD (marca “já seedou”) |
 |-----------------|------------------|----------------------------------|
-| **Sobre o Curso** | `portal_si_sobre_default_post_content()` em `inc/sobre.php` | `portal_si_sobre_content_seeded_v1` |
+| **Sobre o Curso** | `portal_si_sobre_default_post_content()` em `inc/sobre.php` | `portal_si_sobre_content_seeded_v2` |
 | Post de exemplo (notícias) | seed em `inc/` editorial | `portal_si_editorial_seeded_v1` |
+| Excerpts CEFET→UFCIRJ | `portal_si_maybe_refresh_ufcirj_excerpts()` em `functions.php` | `portal_si_ufcirj_excerpts_v1` (uma vez) |
 
 **Comportamento:**
 
-1. Se a página **Sobre o Curso** estiver **vazia** e a opção acima **não** existir → o tema grava o HTML de exemplo e marca a opção.
-2. Depois disso, o site usa só `post_content` da página → **editar `inc/sobre.php` não altera o portal**.
-3. Para a coordenação: **sempre editar em** wp-admin → **Páginas** → **Sobre o Curso** (modo visual ou código).
+1. **Deploy novo (BD vazia):** excerpt vazio + conteúdo vazio → o tema grava intro/HTML com **UFCIRJ** e marca a opção v2.
+2. **Instância já seedada com texto CEFET no presente:** a opção v2 + a migração de excerpts atualizam hero/carta legados uma vez (detecta o texto antigo sem «Hoje, na UFCIRJ»).
+3. Depois disso, o site usa `post_content` / excerpt do WP → **editar `inc/sobre.php` não altera o portal** (salvo nova migração).
+4. Para a coordenação: **sempre editar em** wp-admin → **Páginas** → **Sobre o Curso**.
 
 **Não confundir:**
 
 - `inc/sobre.php` = modelo inicial + lógica (âncoras, enqueue, ícones). **Não** é o CMS do dia a dia.
 - Alterar endereço, nomes, histórico, emails no PHP **sem** atualizar a página no WP → o visitante continua a ver o texto antigo guardado na base de dados.
 
-Para **reaplicar** o texto do código (só em dev, com cuidado): esvaziar o conteúdo da página no WP e apagar a opção `portal_si_sobre_content_seeded_v1` — perde-se edição manual anterior se não houver cópia.
+Para **reaplicar** o texto do código (só em dev, com cuidado): esvaziar o conteúdo da página no WP e apagar a opção `portal_si_sobre_content_seeded_v2` — perde-se edição manual anterior se não houver cópia.
 
 ---
 
@@ -65,7 +67,7 @@ Referência de implementação: [`layout_sobre_o_curso_mvp.md`](referencias/layo
 |--------|----------------|------------------------------|
 | **Home** | Pouco; estrutura fixa por zona | `inc/home.php`, templates, CSS; **acesso rápido (Zona 5)** em `data/home-service-links.php` (RF22: links externos + Grade + Calendário) |
 | **Calendário Acadêmico** | **Datas, PDF, última atualização** — caixa na página [Calendário Acadêmico] no wp-admin; resumo da página = intro | Estrutura no tema; valores iniciais em `data/calendario-academico.php` (só seed). Guia: [`edicao-calendario-academico.md`](edicao-calendario-academico.md) |
-| **Ingresso** | Resumo da página (excerpt) opcional no wp-admin | Estrutura, links oficiais e textos em `data/ingresso.php`; convocações sempre no site do CEFET/RJ |
+| **Ingresso** | Resumo da página (excerpt) opcional no wp-admin | Estrutura, links oficiais e textos em `data/ingresso.php`; convocações sempre no site da UFCIRJ |
 | **Documentos institucionais** | **Publicações do curso** (PDF/memorandos/normativos) na caixa do wp-admin; resumo (excerpt) opcional | Links fixos CEFET + calendário em `data/documentos-institucionais.php`. Guia: [`edicao-documentos-institucionais.md`](edicao-documentos-institucionais.md) |
 | **Infraestrutura** | Resumo (excerpt) opcional; conteúdo extra no editor Gutenberg se necessário | Textos e secções em `data/infraestrutura.php` — laboratórios, biblioteca, campus MG |
 | **Corpo Docente** | **Professores** (CPT `portal_professor`) — nome, foto, Lattes, formação, biografia, linhas; resumo da página opcional | `page-corpo-docente.php`, `inc/professor.php`. Guia: [`edicao-corpo-docente.md`](edicao-corpo-docente.md). Importação em lote (RF12) opcional |

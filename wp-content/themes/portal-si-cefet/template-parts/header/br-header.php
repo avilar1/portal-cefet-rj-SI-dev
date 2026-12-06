@@ -20,7 +20,15 @@ $home_url   = home_url( '/' );
 				<span class="br-divider vertical mx-half mx-sm-1"></span>
 				<div class="header-sign">
 					<a href="https://www.cefet-rj.br/" rel="noopener noreferrer" target="_blank">
-						<?php esc_html_e( 'CEFET/RJ', 'portal-si-cefet' ); ?>
+						<?php
+						portal_si_the_ufcirj_logo(
+							array(
+								'class'   => 'portal-br-header__ufcirj',
+								'alt'     => __( 'UFCIRJ', 'portal-si-cefet' ),
+								'variant' => 'mark',
+							)
+						);
+						?>
 						<span class="screen-reader-text"><?php esc_html_e( '(abre em nova aba)', 'portal-si-cefet' ); ?></span>
 					</a>
 				</div>
@@ -61,7 +69,7 @@ $home_url   = home_url( '/' );
 					<div class="header-title">
 						<a href="<?php echo esc_url( $home_url ); ?>"><?php esc_html_e( 'Sistemas de Informação', 'portal-si-cefet' ); ?></a>
 					</div>
-					<div class="header-subtitle"><?php esc_html_e( 'CEFET/RJ — Campus Maria da Graça', 'portal-si-cefet' ); ?></div>
+					<div class="header-subtitle"><?php esc_html_e( 'UFCIRJ — Campus Maria da Graça', 'portal-si-cefet' ); ?></div>
 				</div>
 			</div>
 			<nav class="portal-header-nav" aria-label="<?php esc_attr_e( 'Menu principal', 'portal-si-cefet' ); ?>">

@@ -1,13 +1,13 @@
 <?php
 /**
- * Funções do tema Portal SI CEFET/RJ.
+ * Funções do tema Portal SI UFCIRJ.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PORTAL_SI_CEFET_VERSION', '0.8.7' );
+define( 'PORTAL_SI_CEFET_VERSION', '0.9.1' );
 
 require_once get_template_directory() . '/inc/brand.php';
 require_once get_template_directory() . '/inc/seed-ia.php';
@@ -154,3 +154,57 @@ function portal_si_cefet_scripts() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'portal_si_cefet_scripts' );
+
+/**
+ * Migração única: excerpts de páginas que ainda citam CEFET no presente
+ * passam a usar o intro_default do tema (UFCIRJ). Deploy Oracle novo não depende
+ * disto (excerpt vazio → seed limpo); cobre instâncias já seedadas.
+ */
+function portal_si_maybe_refresh_ufcirj_excerpts() {
+	if ( get_option( 'portal_si_ufcirj_excerpts_v1' ) ) {
+		return;
+	}
+
+	$map = array(
+		'institucional'              => 'portal_si_institucional_config',
+		'ingresso'                   => 'portal_si_ingresso_config',
+		'infraestrutura'             => 'portal_si_infraestrutura_config',
+		'documentos-institucionais'  => 'portal_si_documentos_config',
+		'grade-curricular'           => 'portal_si_grade_config',
+		'fabrica-de-software'        => 'portal_si_fabrica_config',
+	);
+
+	foreach ( $map as $slug => $config_fn ) {
+		if ( ! function_exists( $config_fn ) || ! function_exists( 'portal_si_get_page_id_by_slug' ) ) {
+			continue;
+		}
+		$page_id = portal_si_get_page_id_by_slug( $slug );
+		if ( ! $page_id ) {
+			continue;
+		}
+		$page = get_post( $page_id );
+		if ( ! $page ) {
+			continue;
+		}
+		$excerpt = trim( (string) $page->post_excerpt );
+		if ( '' === $excerpt || false === stripos( $excerpt, 'CEFET' ) ) {
+			continue;
+		}
+		$config = call_user_func( $config_fn );
+		$intro  = ( is_array( $config ) && isset( $config['intro_default'] ) )
+			? (string) $config['intro_default']
+			: '';
+		if ( '' === $intro || false !== stripos( $intro, 'CEFET' ) ) {
+			continue;
+		}
+		wp_update_post(
+			array(
+				'ID'           => $page_id,
+				'post_excerpt' => $intro,
+			)
+		);
+	}
+
+	update_option( 'portal_si_ufcirj_excerpts_v1', 1 );
+}
+add_action( 'after_setup_theme', 'portal_si_maybe_refresh_ufcirj_excerpts', 40 );

@@ -11,12 +11,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return array(
-	'intro_default' => 'Disciplinas do Bacharelado em Sistemas de Informação do CEFET/RJ, Campus Maria da Graça, organizadas por período, com carga horária, pré-requisitos e ementas conforme o Projeto Pedagógico do Curso.',
+	'intro_default' => 'Disciplinas do Bacharelado em Sistemas de Informação da UFCIRJ, Campus Maria da Graça, organizadas por período, com carga horária, pré-requisitos e ementas conforme o Projeto Pedagógico do Curso.',
 
 	'source' => array(
 		'label'      => 'Projeto Pedagógico do Curso (PPC), novembro de 2025',
 		'plans_url'  => 'https://www.cefet-rj.br/index.php/bacharelado-em-sistemas-de-informacao-maria-da-graca',
-		'plans_note' => 'Conteúdo programático, metodologia, avaliação e bibliografia completa de cada disciplina estão nos Planos de Curso publicados no site do CEFET/RJ.',
+		'plans_note' => 'Conteúdo programático, metodologia, avaliação e bibliografia completa de cada disciplina estão nos Planos de Curso publicados no site da UFCIRJ.',
 	),
 
 	'highlights' => array(
