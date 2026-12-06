@@ -24,6 +24,7 @@ A pasta `contexto/` na raiz do repositório permanece no `.gitignore` (materiais
 | Documento | Conteúdo |
 |-----------|----------|
 | [**IMPLEMENTACAO-CHECKLIST.md**](IMPLEMENTACAO-CHECKLIST.md) | **Checklist por RF** — entregue, parcial e evolução |
+| [**pendencias-coordenacao-professores.md**](pendencias-coordenacao-professores.md) | **Pendências da coordenação/professores** — lista para envio + troca CEFET→UFCIRJ |
 
 ## Operação e continuidade
 
@@ -41,7 +42,9 @@ A pasta `contexto/` na raiz do repositório permanece no `.gitignore` (materiais
 | [**edicao-documentos-institucionais.md**](edicao-documentos-institucionais.md) | **Publicações do curso** — normativos, memorandos e PDFs enviados pela coordenação (sem código) |
 | [**edicao-contato.md**](edicao-contato.md) | **Contato** — coordenação, mapa, parcerias Fábrica |
 | [**edicao-fabrica-de-software.md**](edicao-fabrica-de-software.md) | **Fábrica de Software** — projetos e textos editáveis |
-| [**edicao-corpo-docente.md**](edicao-corpo-docente.md) | **Corpo docente** — perfis de professores no wp-admin |
+| [**edicao-corpo-docente.md**](edicao-corpo-docente.md) | **Corpo docente** — perfis + importação CSV (RF12) |
+| [**modelo-professores.csv**](modelo-professores.csv) | **Planilha modelo** de professores (coordenação adapta a este formato) |
+| [**testes/rf16-parceiros.md**](testes/rf16-parceiros.md) | **Teste RF16** — canal de parceiros (casos + como rodar) |
 
 ## Layouts aprovados (prompts de implementação)
 

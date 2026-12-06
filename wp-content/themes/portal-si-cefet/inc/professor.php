@@ -1,9 +1,9 @@
 <?php
 /**
- * Corpo docente — CPT Professor (RF08). Importação por planilha (RF12) futura.
+ * Corpo docente — CPT Professor (RF08). Importação CSV em professor-import.php (RF12).
  *
  * Campos mínimos: nome (título), foto (imagem destacada), Lattes.
- * Opcionais: formação, biografia, linhas de pesquisa — só aparecem no site se preenchidos.
+ * Opcionais: e-mail, formação, biografia, linhas de pesquisa — só aparecem se preenchidos.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -14,6 +14,7 @@ const PORTAL_SI_PROFESSOR_POST_TYPE = 'portal_professor';
 const PORTAL_SI_CORPO_DOCENTE_SLUG  = 'corpo-docente';
 
 const PORTAL_SI_PROFESSOR_LATTES_META   = '_portal_professor_lattes';
+const PORTAL_SI_PROFESSOR_EMAIL_META    = '_portal_professor_email';
 const PORTAL_SI_PROFESSOR_FORMATION_META = '_portal_professor_formation';
 const PORTAL_SI_PROFESSOR_BIO_META      = '_portal_professor_biography';
 const PORTAL_SI_PROFESSOR_LINES_META    = '_portal_professor_research_lines';
@@ -79,15 +80,22 @@ add_action( 'add_meta_boxes', 'portal_si_professor_add_meta_boxes' );
 function portal_si_professor_render_meta_box( $post ) {
 	wp_nonce_field( 'portal_si_professor_save', 'portal_si_professor_nonce' );
 
-	$lattes   = get_post_meta( $post->ID, PORTAL_SI_PROFESSOR_LATTES_META, true );
+	$lattes    = get_post_meta( $post->ID, PORTAL_SI_PROFESSOR_LATTES_META, true );
+	$email     = get_post_meta( $post->ID, PORTAL_SI_PROFESSOR_EMAIL_META, true );
 	$formation = get_post_meta( $post->ID, PORTAL_SI_PROFESSOR_FORMATION_META, true );
-	$bio      = get_post_meta( $post->ID, PORTAL_SI_PROFESSOR_BIO_META, true );
-	$lines    = get_post_meta( $post->ID, PORTAL_SI_PROFESSOR_LINES_META, true );
+	$bio       = get_post_meta( $post->ID, PORTAL_SI_PROFESSOR_BIO_META, true );
+	$lines     = get_post_meta( $post->ID, PORTAL_SI_PROFESSOR_LINES_META, true );
 	?>
 	<p class="description portal-professor-admin-help">
-		<?php esc_html_e( 'Mínimo recomendado: nome (título acima), foto (imagem destacada à direita) e link Lattes. Demais campos são opcionais e só aparecem no site se preenchidos.', 'portal-si-cefet' ); ?>
+		<?php esc_html_e( 'Mínimo recomendado: nome (título acima), foto (imagem destacada à direita) e link Lattes. Demais campos são opcionais e só aparecem no site se preenchidos. Importação em lote: Professores → Importar planilha.', 'portal-si-cefet' ); ?>
 	</p>
 	<table class="form-table">
+		<tr>
+			<th scope="row"><label for="portal_professor_email"><?php esc_html_e( 'E-mail institucional', 'portal-si-cefet' ); ?></label></th>
+			<td>
+				<input type="email" class="large-text" id="portal_professor_email" name="portal_professor_email" value="<?php echo esc_attr( (string) $email ); ?>" placeholder="nome@instituicao.br" />
+			</td>
+		</tr>
 		<tr>
 			<th scope="row"><label for="portal_professor_lattes"><?php esc_html_e( 'Currículo Lattes', 'portal-si-cefet' ); ?></label></th>
 			<td>
@@ -140,6 +148,9 @@ function portal_si_professor_save_meta_box( $post_id ) {
 
 	$lattes = isset( $_POST['portal_professor_lattes'] ) ? esc_url_raw( wp_unslash( $_POST['portal_professor_lattes'] ) ) : '';
 	update_post_meta( $post_id, PORTAL_SI_PROFESSOR_LATTES_META, $lattes );
+
+	$email = isset( $_POST['portal_professor_email'] ) ? sanitize_email( wp_unslash( $_POST['portal_professor_email'] ) ) : '';
+	update_post_meta( $post_id, PORTAL_SI_PROFESSOR_EMAIL_META, $email );
 
 	update_post_meta(
 		$post_id,
@@ -219,6 +230,7 @@ function portal_si_professor_to_array( $post ) {
 	$bio       = (string) get_post_meta( $post->ID, PORTAL_SI_PROFESSOR_BIO_META, true );
 	$lines_raw = (string) get_post_meta( $post->ID, PORTAL_SI_PROFESSOR_LINES_META, true );
 	$lattes    = (string) get_post_meta( $post->ID, PORTAL_SI_PROFESSOR_LATTES_META, true );
+	$email     = (string) get_post_meta( $post->ID, PORTAL_SI_PROFESSOR_EMAIL_META, true );
 
 	$thumb_id = get_post_thumbnail_id( $post->ID );
 	$photo    = $thumb_id ? wp_get_attachment_image_url( $thumb_id, 'medium_large' ) : '';
@@ -236,6 +248,7 @@ function portal_si_professor_to_array( $post ) {
 			get_the_title( $post )
 		) : '',
 		'initials'       => portal_si_professor_initials( get_the_title( $post ) ),
+		'email'          => sanitize_email( $email ),
 		'lattes_url'     => $lattes,
 		'formation'      => trim( $formation ),
 		'formation_items' => portal_si_professor_lines_to_array( $formation ),

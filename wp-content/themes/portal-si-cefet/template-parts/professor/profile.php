@@ -33,6 +33,14 @@ if ( empty( $professor ) ) {
 		</div>
 		<div class="professor-profile__intro">
 			<h1 class="professor-profile__name"><?php echo esc_html( $professor['name'] ); ?></h1>
+			<?php if ( ! empty( $professor['excerpt'] ) ) : ?>
+				<p class="professor-profile__tagline"><?php echo esc_html( $professor['excerpt'] ); ?></p>
+			<?php endif; ?>
+			<?php if ( ! empty( $professor['email'] ) ) : ?>
+				<p class="professor-profile__email">
+					<a href="<?php echo esc_url( 'mailto:' . $professor['email'] ); ?>"><?php echo esc_html( $professor['email'] ); ?></a>
+				</p>
+			<?php endif; ?>
 			<?php if ( ! empty( $professor['lattes_url'] ) ) : ?>
 				<p class="professor-profile__lattes-wrap">
 					<a class="professor-profile__lattes portal-btn portal-btn--secondary" href="<?php echo esc_url( $professor['lattes_url'] ); ?>" target="_blank" rel="noopener noreferrer">
@@ -40,9 +48,6 @@ if ( empty( $professor ) ) {
 						<span class="screen-reader-text"><?php esc_html_e( '(abre em nova aba)', 'portal-si-cefet' ); ?></span>
 					</a>
 				</p>
-			<?php endif; ?>
-			<?php if ( ! empty( $professor['excerpt'] ) ) : ?>
-				<p class="professor-profile__tagline"><?php echo esc_html( $professor['excerpt'] ); ?></p>
 			<?php endif; ?>
 		</div>
 	</header>

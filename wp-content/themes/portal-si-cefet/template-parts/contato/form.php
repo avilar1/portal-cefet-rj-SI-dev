@@ -1,6 +1,6 @@
 <?php
 /**
- * Formulário de contato — demo funcional (RF27 / testes de usabilidade).
+ * Formulário de contato — RF27 + canal de parceiros RF16 (assunto parceria).
  *
  * @package Portal_SI_CEFET
  */
@@ -27,6 +27,14 @@ $email    = isset( $values['email'] ) ? (string) $values['email'] : '';
 $assunto  = isset( $values['assunto'] ) ? (string) $values['assunto'] : '';
 $mensagem = isset( $values['mensagem'] ) ? (string) $values['mensagem'] : '';
 $consent  = ! empty( $values['consent'] );
+
+/* Pré-seleção via ?assunto=parceria (CTA da Fábrica / RF16). */
+if ( '' === $assunto && isset( $_GET['assunto'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$from_query = sanitize_key( wp_unslash( $_GET['assunto'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	if ( isset( $subjects[ $from_query ] ) ) {
+		$assunto = $from_query;
+	}
+}
 
 /**
  * @param string   $key    Campo.

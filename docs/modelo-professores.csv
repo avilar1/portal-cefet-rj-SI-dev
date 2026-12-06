@@ -1,0 +1,4 @@
+nome,email,titulacao,formacao,areas,linhas_pesquisa,biografia,resumo,lattes,foto_url,ordem,status
+"Prof. Cristiano Fuschilo","coord.si@cefet-rj.br","Coordenador do curso","","Sistemas de Informação","Gestão acadêmica","","Coordenador do Bacharelado em Sistemas de Informação","","",10,publish
+"Prof. Exemplo A","exemplo.a@instituicao.br","Doutor(a)","Doutorado em Ciência da Computação — Instituição (AAAA)|Mestrado em … — Instituição (AAAA)","Engenharia de software|Educação em computação","Qualidade de software|Métodos ágeis","Breve biografia editável pela coordenação.","Área: engenharia de software","https://lattes.cnpq.br/","",20,draft
+"Prof. Exemplo B","exemplo.b@instituicao.br","Mestre","Mestrado em Sistemas de Informação — Instituição (AAAA)","Banco de dados|Ciência de dados","Dados abertos|Business intelligence","","Pesquisa em dados","","",30,draft

@@ -80,7 +80,7 @@ function portal_si_fabrica_page_render_meta_box( $post ) {
 				<th scope="row"><label for="portal_fabrica_partner_email"><?php esc_html_e( 'E-mail para parcerias', 'portal-si-cefet' ); ?></label></th>
 				<td>
 					<input type="email" class="regular-text" id="portal_fabrica_partner_email" name="portal_fabrica_partner_email" value="<?php echo esc_attr( (string) $email ); ?>" />
-					<p class="description"><?php esc_html_e( 'Aparece como botão na faixa «Quer propor um projeto?».', 'portal-si-cefet' ); ?></p>
+					<p class="description"><?php esc_html_e( 'Destino das demandas de parceria (formulário com assunto «Parceria» e botão de e-mail). Padrão do tema: Cocsi@cefet-rj.br.', 'portal-si-cefet' ); ?></p>
 				</td>
 			</tr>
 		</table>

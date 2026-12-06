@@ -4,13 +4,13 @@ Arquivo pronto para a apresentação de engenharia de projeto.
 
 ## Abrir no Project Libre
 
-1. Instale o [Project Libre](https://www.projectlibre.com/) (se ainda não tiver).
-2. Feche o arquivo antigo se estiver aberto.
-3. **Arquivo → Abrir** → `cronograma-portal-si-fs2.xml` nesta pasta.
-4. Se pedir tipo, escolha **MS Project** / **XML** / **MSPDI**.
-5. Salve uma cópia `.pod`: **Arquivo → Salvar como** (melhor para apresentar).
+Isto é **Project Libre**, não Microsoft Project. Na interface PT-BR a coluna é **Completo por cento** (não “% Complete”). O XML só carrega estrutura; o Libre **quase sempre zera** o progresso no import — use o fluxo abaixo.
 
-Se as datas parecerem “todas no mesmo dia”, você abriu a versão antiga: feche tudo e abra de novo este XML (as tarefas usam restrição *Iniciar no máximo em* / SNET para o Libre não recalcular para 25/08).
+1. Instale o [Project Libre](https://www.projectlibre.com/) (se ainda não tiver).
+2. **Arquivo → Abrir** → `cronograma-portal-si-fs2.xml` (EAP, FS, recursos, datas, custos).
+3. Preencha **Completo por cento** uma vez — ver [`progresso-completo-por-cento.md`](progresso-completo-por-cento.md) (100 / 70 / 25).
+4. **Arquivo → Salvar como** → `cronograma-portal-si-fs2.pod`.
+5. Na apresentação, abra o **`.pod`**.
 
 ## O que o arquivo contém (boas práticas)
 

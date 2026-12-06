@@ -49,11 +49,11 @@ window.FS2_BACKLOG = {
 		{ id: "RF09", module: "Pesquisa/Ext.", title: "Projetos de pesquisa", priority: "Alta", status: "done", sprint: "S2", owner: "Caleb", dod: "Listagem com responsável e situação (CPT editável com filtros)" },
 		{ id: "RF10", module: "Pesquisa/Ext.", title: "Iniciação científica", priority: "Média", status: "done", sprint: "S2", owner: "Caleb", dod: "Critérios e contatos publicados (página editável + projetos com vagas automáticos)" },
 		{ id: "RF11", module: "Pesquisa/Ext.", title: "Hub P&E / parcerias", priority: "Média", status: "paused", sprint: "S2", owner: "Caleb", dod: "Subtarefa entregue: listagens do hub. Paralisada: convênios reais (lista externa)" },
-		{ id: "RF12", module: "Pesquisa/Ext.", title: "Importação planilha docentes", priority: "Alta", status: "paused", sprint: "S2", owner: "Caleb", dod: "Paralisada: import CSV/planilha ou fallback — não bloqueia M2" },
+		{ id: "RF12", module: "Pesquisa/Ext.", title: "Importação planilha docentes", priority: "Alta", status: "done", sprint: "S2", owner: "Caleb", dod: "CSV modelo oficial + import no wp-admin (Professores → Importar planilha); coordenação adapta ao modelo" },
 
 		/* —— Sprint 3 —— */
 		{ id: "RF15", module: "Fábrica SW", title: "Showcase excelência", priority: "Média", status: "paused", sprint: "S3", owner: "Nicolas", dod: "Paralisada (prioridade média): não bloqueia M2" },
-		{ id: "RF16", module: "Fábrica SW", title: "Formulário parceiros", priority: "Alta", status: "paused", sprint: "S3", owner: "Nicolas", dod: "Paralisada: canal de demanda externa — não bloqueia M2" },
+		{ id: "RF16", module: "Fábrica SW", title: "Formulário parceiros", priority: "Alta", status: "done", sprint: "S3", owner: "Nicolas", dod: "Canal exclusivo: CTA Fábrica → Contato ?assunto=parceria; destino Cocsi@cefet-rj.br (+ mailto)" },
 		{ id: "RF23", module: "Serviços", title: "Serviços acadêmicos", priority: "Média", status: "paused", sprint: "S3", owner: "Mauro", dod: "Paralisada (prioridade média): não bloqueia M2" },
 		{ id: "RF24", module: "Serviços", title: "Ferramentas digitais", priority: "Média", status: "paused", sprint: "S3", owner: "Mauro", dod: "Paralisada (prioridade média): não bloqueia M2" },
 		{ id: "RF25", module: "Serviços", title: "Repositório TCC", priority: "Alta", status: "paused", sprint: "S3", owner: "Nicolas", dod: "Subtarefa entregue: busca, filtros, página e PDF/link. Paralisada: substituir exemplos pela lista real de TCCs" },

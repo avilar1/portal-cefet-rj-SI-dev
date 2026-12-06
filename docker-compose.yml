@@ -49,6 +49,8 @@ services:
     user: "33:33"
     volumes:
       - wp_data:/var/www/html
+      # Mesmo bind do tema que o serviço wordpress (senão eval-file não vê o código novo).
+      - ./wp-content/themes/portal-si-cefet:/var/www/html/wp-content/themes/portal-si-cefet
     environment:
       WORDPRESS_DB_HOST: db:3306
       WORDPRESS_DB_USER: ${WORDPRESS_DB_USER:-wordpress}

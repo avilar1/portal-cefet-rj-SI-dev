@@ -1,6 +1,6 @@
 <?php
 /**
- * Parcerias Fábrica — âncora #parceria-fabrica (RF16 futuro).
+ * Parcerias Fábrica — âncora #parceria-fabrica (RF16).
  *
  * @package Portal_SI_CEFET
  */
@@ -19,6 +19,9 @@ $slug   = ! empty( $block['fabrica_slug'] ) ? (string) $block['fabrica_slug'] : 
 $fabrica_url = portal_si_page_url( $slug );
 
 $email = function_exists( 'portal_si_fabrica_partner_email' ) ? portal_si_fabrica_partner_email() : '';
+$form_url = function_exists( 'portal_si_fabrica_partner_contact_url' )
+	? portal_si_fabrica_partner_contact_url()
+	: ( portal_si_page_url( PORTAL_SI_CONTATO_SLUG ) . '?assunto=parceria#formulario-contato' );
 ?>
 <section class="portal-contato-fabrica" id="<?php echo esc_attr( $anchor ); ?>" aria-labelledby="portal-contato-fabrica-title">
 	<div class="portal-contato-fabrica__inner">
@@ -27,8 +30,13 @@ $email = function_exists( 'portal_si_fabrica_partner_email' ) ? portal_si_fabric
 			<p class="portal-contato-fabrica__text"><?php echo esc_html( (string) $block['text'] ); ?></p>
 		<?php endif; ?>
 		<div class="portal-contato-fabrica__actions">
+			<?php if ( $form_url ) : ?>
+				<a class="portal-btn portal-btn--primary" href="<?php echo esc_url( $form_url ); ?>">
+					<?php esc_html_e( 'Solicitar parceria', 'portal-si-cefet' ); ?>
+				</a>
+			<?php endif; ?>
 			<?php if ( $fabrica_url ) : ?>
-				<a class="portal-btn portal-btn--primary" href="<?php echo esc_url( $fabrica_url ); ?>">
+				<a class="portal-btn portal-btn--secondary" href="<?php echo esc_url( $fabrica_url ); ?>">
 					<?php esc_html_e( 'Sobre a Fábrica de Software', 'portal-si-cefet' ); ?>
 				</a>
 			<?php endif; ?>
@@ -43,9 +51,10 @@ $email = function_exists( 'portal_si_fabrica_partner_email' ) ? portal_si_fabric
 				<?php
 				echo wp_kses_post(
 					sprintf(
-						/* translators: %s: link to contact form */
-						__( 'Para solicitar parceria, use o %s nesta página (assunto «Parceria — Fábrica de Software») ou o e-mail indicado acima.', 'portal-si-cefet' ),
-						'<a href="#formulario-contato">' . esc_html__( 'formulário de contato', 'portal-si-cefet' ) . '</a>'
+						/* translators: 1: link to form, 2: email */
+						__( 'Canal de parceiros (RF16): use o %1$s com o assunto «Parceria — Fábrica de Software» (mensagens vão para %2$s) ou o e-mail direto.', 'portal-si-cefet' ),
+						'<a href="' . esc_url( $form_url ) . '">' . esc_html__( 'formulário', 'portal-si-cefet' ) . '</a>',
+						$email && is_email( $email ) ? '<strong>' . esc_html( $email ) . '</strong>' : esc_html__( 'a coordenação', 'portal-si-cefet' )
 					)
 				);
 				?>

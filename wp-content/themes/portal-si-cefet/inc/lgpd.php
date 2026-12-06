@@ -242,12 +242,23 @@ add_action( 'after_setup_theme', 'portal_si_seed_privacidade_page', 27 );
 
 /**
  * E-mail destino do formulário de contato.
+ * Assunto «parceria» → Cocsi / e-mail da Fábrica (RF16); demais → coordenação.
  *
+ * @param string $subject_key Chave do assunto (ex.: parceria).
  * @return string
  */
-function portal_si_contato_form_recipient() {
+function portal_si_contato_form_recipient( $subject_key = '' ) {
+	$subject_key = sanitize_key( (string) $subject_key );
+
+	if ( 'parceria' === $subject_key && function_exists( 'portal_si_fabrica_partner_email' ) ) {
+		$partner = portal_si_fabrica_partner_email();
+		if ( is_email( $partner ) ) {
+			return $partner;
+		}
+	}
+
 	if ( function_exists( 'portal_si_contato_coordination' ) ) {
-		$coord = portal_si_contato_coordination();
+		$coord  = portal_si_contato_coordination();
 		$people = isset( $coord['people'] ) && is_array( $coord['people'] ) ? $coord['people'] : array();
 		foreach ( $people as $person ) {
 			if ( ! empty( $person['email'] ) && is_email( $person['email'] ) ) {
@@ -255,6 +266,7 @@ function portal_si_contato_form_recipient() {
 			}
 		}
 	}
+
 	return get_option( 'admin_email' );
 }
 
@@ -374,7 +386,7 @@ function portal_si_contato_handle_form_submission() {
 	$body .= sprintf( "Mensagem:\n%s\n", $message );
 
 	$sent = wp_mail(
-		portal_si_contato_form_recipient(),
+		portal_si_contato_form_recipient( $subject ),
 		sprintf( '[Portal SI] %s — %s', $ref, $subjects[ $subject ] ),
 		$body,
 		array(

@@ -153,8 +153,9 @@ return array(
 		'text'        => 'Envie uma descrição da demanda, o perfil da organização e um contato para retorno. A coordenação avalia encaixe no próximo semestre e orienta os próximos passos — inclusive a assinatura do termo de parceria.',
 		'button'      => 'Solicitar parceria',
 		'contact_slug' => 'contato',
-		'anchor'      => 'parceria-fabrica',
-		'email'       => '', // Preencher no wp-admin ou em data/ quando a coordenação definir.
-		'email_label' => 'E-mail da Fábrica de Software',
+		'anchor'      => 'formulario-contato',
+		'email'       => 'Cocsi@cefet-rj.br',
+		'email_label' => 'E-mail da coordenação (parcerias)',
 	),
 );
+

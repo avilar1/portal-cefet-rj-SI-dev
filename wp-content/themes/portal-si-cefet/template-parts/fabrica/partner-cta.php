@@ -1,6 +1,6 @@
 <?php
 /**
- * CTA — solicitar parceria (antecipa RF16).
+ * CTA — solicitar parceria (RF16).
  *
  * @package Portal_SI_CEFET
  */

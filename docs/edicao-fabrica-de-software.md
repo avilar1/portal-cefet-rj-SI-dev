@@ -22,7 +22,7 @@ Lá estão o resumo, o texto do portfólio e o e-mail de parcerias.
 |-------|------------------|
 | **Resumo** (intro abaixo do título) | Páginas → Fábrica de Software → caixa **Portal — Fábrica de Software** |
 | **Texto acima da lista de projetos** | Mesma caixa → **Intro do portfólio** |
-| **E-mail para parcerias** | Mesma caixa → **E-mail para parcerias** |
+| **E-mail para parcerias** | Mesma caixa → **E-mail para parcerias** (padrão: `Cocsi@cefet-rj.br`; também recebe o formulário Contato com assunto Parceria) |
 | **Cada projeto** (nome, descrição, tecnologias, link da solução…) | Menu lateral → **Projetos Fábrica** |
 | Missão, metodologia, equipe, parceria (textos fixos) | Ficheiro `data/fabrica-software.php` (equipe técnica / deploy) |
 
@@ -65,4 +65,8 @@ O campo de blocos da página continua **opcional** (aviso, vídeo incorporado, e
 
 ---
 
-*Alinhado ao tema `portal-si-cefet` 0.5.1+.*
+## Solicitar parceria (RF16)
+
+Na faixa **«Quer propor um projeto?»**, o botão principal leva a **Contato** com o assunto parceria pré-selecionado. O e-mail secundário usa o valor da caixa **E-mail para parcerias**.
+
+*Alinhado ao tema `portal-si-cefet` 0.8.7+.*

@@ -77,7 +77,7 @@ return array(
 	'fabrica_partnership' => array(
 		'anchor' => 'parceria-fabrica',
 		'title'  => 'Parcerias — Fábrica de Software',
-		'text'   => 'Empresas, ONGs e instituições interessadas em propor projetos gratuitos com alunos do curso devem entrar em contato pela Fábrica de Software. Projetos são acadêmicos, com termo de parceria formal.',
+		'text'   => 'Empresas, ONGs e instituições interessadas em propor projetos gratuitos com alunos do curso usam o formulário desta página (assunto «Parceria — Fábrica de Software») ou o e-mail Cocsi@cefet-rj.br. Projetos são acadêmicos, com termo de parceria formal.',
 		'fabrica_slug' => 'fabrica-de-software',
 	),
 );

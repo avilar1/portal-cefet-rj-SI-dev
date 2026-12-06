@@ -1,6 +1,6 @@
 # Checklist de implementação — Portal SI CEFET/RJ
 
-Atualizado conforme entregas da Fábrica de Software. **Tema:** `portal-si-cefet` **0.5.5+**
+Atualizado conforme entregas da Fábrica de Software. **Tema:** `portal-si-cefet` **0.8.7+**
 
 Referência de requisitos: [`docs/referencias/Analise_Requisitos_Portal_SI_CefetRJ_revisado.md`](referencias/Analise_Requisitos_Portal_SI_CefetRJ_revisado.md)  
 Prioridade Alta: [`REQUISITOS-PRIORIDADE.txt`](../REQUISITOS-PRIORIDADE.txt)
@@ -28,7 +28,7 @@ Prioridade Alta: [`REQUISITOS-PRIORIDADE.txt`](../REQUISITOS-PRIORIDADE.txt)
 | RF05 | Ingresso | ✅ | Links oficiais SISU |
 | RF06 | Documentos institucionais | ✅ | Publicações editáveis no wp-admin |
 | RF07 | Vida estudantil | ⬜ | Prioridade média |
-| RF08 | Corpo docente | ✅ | CPT `portal_professor`; importação em lote (RF12) ⏸ |
+| RF08 | Corpo docente | ✅ | CPT `portal_professor`; e-mail no perfil; import CSV (RF12) |
 
 **Institucional — MVP:** estrutura entregue; grade (RF03) e vida estudantil (RF07) dependem de conteúdo editorial.
 
@@ -41,7 +41,7 @@ Prioridade Alta: [`REQUISITOS-PRIORIDADE.txt`](../REQUISITOS-PRIORIDADE.txt)
 | RF09 | Projetos de pesquisa | ⬜ | Prioridade média |
 | RF10 | Projetos de extensão | ⬜ | Prioridade média |
 | RF11 | Hub Pesquisa e Extensão | 🟡 | Hub publicado; listagens em evolução |
-| RF12 | Importação planilha docentes | ⏸ | Evolução futura; cadastro manual ativo |
+| RF12 | Importação planilha docentes | ✅ | CSV modelo + **Professores → Importar planilha**; cadastro manual continua |
 
 **Corpo docente (RF08)** entregue como base dinâmica no wp-admin.
 
@@ -54,7 +54,7 @@ Prioridade Alta: [`REQUISITOS-PRIORIDADE.txt`](../REQUISITOS-PRIORIDADE.txt)
 | RF13 | Página da Fábrica | ✅ | Missão, metodologia, equipe, tipos |
 | RF14 | Portfólio | ✅ | CPT `portal_fs_projeto` no painel |
 | RF15 | Showcase excelência | ⬜ | Prioridade média |
-| RF16 | Formulário parceiros | ⏸ | Contato + e-mail; formulário dedicado opcional |
+| RF16 | Formulário parceiros | ✅ | Assunto «Parceria» → `Cocsi@cefet-rj.br`; CTA Fábrica + seção Contato |
 
 ---
 
@@ -99,7 +99,7 @@ Prioridade Alta: [`REQUISITOS-PRIORIDADE.txt`](../REQUISITOS-PRIORIDADE.txt)
 | RF30–32 | Admin, perfis, menu | 🟡 | WP nativo + seed menus |
 | RF33 | Busca global | 🟡 | Páginas, professores, projetos fábrica |
 | RF34 | Sitemap XML | 🟡 | Plugin SEO |
-| RF12 | Import professores | ⏸ | Evolução futura |
+| RF12 | Import professores | ✅ | Modelo `docs/modelo-professores.csv` |
 | RNF03–07 | A11y, LGPD, DS gov.br | 🟡 | Contínuo |
 
 **Operação:** deploy e backup documentados em [`DEPLOY.md`](DEPLOY.md) e [`BACKUP.md`](BACKUP.md).
@@ -111,7 +111,7 @@ Prioridade Alta: [`REQUISITOS-PRIORIDADE.txt`](../REQUISITOS-PRIORIDADE.txt)
 1. **Conteúdo editorial** — vice-coordenação, professores, projetos fábrica, notícias.
 2. **Grade (RF03) e fluxo (RF26)** — publicação de ementas e fluxograma.
 3. **Repositório TCC (RF25)** — conteúdo e regras de curadoria.
-4. **Formulários dedicados** — RF16 / RF28, se priorizado pela coordenação.
+4. **Ouvidoria dedicada (RF28)** — se priorizado pela coordenação (formulário base já existe).
 5. **Go-live institucional** — substituir [página legada do curso](https://www.cefet-rj.br/index.php/bacharelado-em-sistemas-de-informacao-maria-da-graca) após validação.
 
 ---

@@ -269,7 +269,7 @@ function portal_si_fabrica_partner_cta() {
 }
 
 /**
- * URL de contato para parceria (página Contato + âncora).
+ * URL do canal de parceiros (RF16): Contato com assunto parceria pré-selecionado.
  *
  * @return string
  */
@@ -277,13 +277,20 @@ function portal_si_fabrica_partner_contact_url() {
 	$cta  = portal_si_fabrica_partner_cta();
 	$slug = isset( $cta['contact_slug'] ) ? (string) $cta['contact_slug'] : 'contato';
 	$url  = portal_si_page_url( $slug );
-	$anchor = isset( $cta['anchor'] ) ? trim( (string) $cta['anchor'] ) : 'parceria-fabrica';
+	if ( ! $url ) {
+		$url = portal_si_page_url( 'contato' );
+	}
+	if ( ! $url ) {
+		return '';
+	}
 
-	if ( $anchor && $url ) {
+	$url = add_query_arg( 'assunto', 'parceria', $url );
+	$anchor = isset( $cta['anchor'] ) ? trim( (string) $cta['anchor'] ) : 'formulario-contato';
+	if ( $anchor ) {
 		$url .= '#' . sanitize_title( $anchor );
 	}
 
-	return $url ? $url : portal_si_page_url( 'contato' );
+	return $url;
 }
 
 /**

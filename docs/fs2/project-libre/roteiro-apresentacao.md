@@ -1,6 +1,6 @@
 # Roteiro — apresentação (Project Libre + hub web)
 
-**Antes de começar:** abrir o Project Libre com `cronograma-portal-si-fs2.xml` (ou `.pod`) e ter o hub `docs/fs2/index.html` pronto numa segunda janela.  
+**Antes de começar:** no **Project Libre** (não MS Project), abrir o **`.pod`** já com **Completo por cento** preenchido — ver [`progresso-completo-por-cento.md`](progresso-completo-por-cento.md). Se só tiver o XML, abra-o, preencha 100/70/25 uma vez e **Salvar como `.pod`**. Hub `docs/fs2/index.html` numa segunda janela.  
 **Duração:** ~12–15 min.
 
 **Mensagem-mestra (guardar para o fechamento):**  

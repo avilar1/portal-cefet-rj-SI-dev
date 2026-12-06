@@ -38,11 +38,13 @@ Confirme e-mail institucional com a coordenação (no site CEFET o e-mail aparec
 
 ---
 
-## Parcerias Fábrica
+## Parcerias Fábrica (RF16)
 
-Seção **#parceria-fabrica** nesta página — destino do botão «Solicitar parceria» da Fábrica de Software.
+Seção **#parceria-fabrica** nesta página — canal de demanda de parceiros externos.
 
-Visitantes podem usar o **formulário de contato** nesta página (assunto «Parceria — Fábrica de Software») ou o e-mail indicado na seção.
+- Botão **Solicitar parceria** (Fábrica ou esta seção) abre o formulário com assunto **«Parceria — Fábrica de Software»** já selecionado (`?assunto=parceria#formulario-contato`).
+- Essas mensagens vão para **`Cocsi@cefet-rj.br`** (e-mail editável em **Páginas → Fábrica de Software → E-mail para parcerias**).
+- Dúvidas gerais do curso continuam indo para o e-mail da coordenação na caixa Contato.
 
 ---
 

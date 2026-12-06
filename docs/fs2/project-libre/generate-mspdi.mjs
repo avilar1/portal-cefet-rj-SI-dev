@@ -308,33 +308,32 @@ function assertNoResourceOverlap(tasks) {
 	}
 }
 
-/** Distribui horas do Charter nas tarefas (proporcional à duração) + extras + fixedCost */
+/**
+ * Custos + trabalho compatível com Project Libre.
+ * Uma assignment por tarefa: Work = horas Charter, Units = Work/(duração×8).
+ * Assim Work = Duration×Units e o Libre não zera Completo por cento.
+ * Extras (Coordenação/TI) → FixedCost (sem 2ª assignment, que quebraria a equação).
+ */
 function allocateCosts(tasks) {
 	const resById = Object.fromEntries(RESOURCES.map((r) => [r.id, r]));
 	const leaves = tasks.filter((t) => !t.summary && !t.costOnly && t.owner != null && !t.milestone);
 
-	const byOwner = {};
 	for (const t of leaves) {
-		const days = Math.max(t.duration || 0, 1);
-		t._weight = days;
-		(byOwner[t.owner] ||= []).push(t);
+		t._calHours = Math.max(t.duration || 0, 1) * 8;
+		t._weight = Math.max(t.duration || 0, 1);
 	}
 
-	/* Yago: 140 h */
+	const byOwner = {};
+	for (const t of leaves) (byOwner[t.owner] ||= []).push(t);
+
 	const yago = byOwner[1] || [];
 	const yagoW = yago.reduce((s, t) => s + t._weight, 0) || 1;
-	for (const t of yago) {
-		t._ownerHours = (140 * t._weight) / yagoW;
-	}
+	for (const t of yago) t._ownerHours = (140 * t._weight) / yagoW;
 
-	/* Pool dev (Mauro+Caleb+Nicolas+Equipe): 420 h */
 	const devTasks = [2, 3, 4, 5].flatMap((id) => byOwner[id] || []);
 	const devW = devTasks.reduce((s, t) => s + t._weight, 0) || 1;
-	for (const t of devTasks) {
-		t._ownerHours = (DEV_BUDGET_HOURS * t._weight) / devW;
-	}
+	for (const t of devTasks) t._ownerHours = (DEV_BUDGET_HOURS * t._weight) / devW;
 
-	/* Monta assignments [{resourceId, hours}] */
 	for (const t of tasks) {
 		if (t.summary) continue;
 		t._assignments = [];
@@ -342,25 +341,27 @@ function allocateCosts(tasks) {
 		t._fixedCost = t.fixedCost || 0;
 
 		if (t.owner != null && !t.costOnly && !t.milestone) {
-			const h = t._ownerHours || 0;
-			if (h > 0) {
-				const rate = resById[t.owner].rate;
-				t._assignments.push({ resourceId: t.owner, hours: h, rate });
-				t._laborCost += h * rate;
+			const rate = resById[t.owner].rate;
+			const hours = t._ownerHours || 0;
+			const units = t._calHours > 0 ? hours / t._calHours : 1;
+			if (hours > 0) {
+				t._assignments.push({ resourceId: t.owner, hours, rate, units });
+				t._laborCost += hours * rate;
 			}
 		}
 		for (const ex of t.extras || []) {
 			const rate = resById[ex.id].rate;
-			t._assignments.push({ resourceId: ex.id, hours: ex.hours, rate });
-			t._laborCost += ex.hours * rate;
+			t._fixedCost += ex.hours * rate;
+			t.notes = [
+				t.notes || "",
+				`Extra ${resById[ex.id].name}: ${ex.hours} h (custo fixo Charter).`,
+			].filter(Boolean).join(" ");
 		}
 		t._totalCost = t._laborCost + t._fixedCost;
 		const pct = (t.progress || 0) / 100;
-		/* Fixos também seguem o % (ex.: energia/internet parciais; PCs e hospedagem conforme progresso da tarefa) */
-		t._actualCost = t._laborCost * pct + t._fixedCost * pct;
+		t._actualCost = t._totalCost * pct;
 	}
 
-	/* rollup de custo nos resumos */
 	for (let i = 0; i < tasks.length; i++) {
 		const t = tasks[i];
 		if (!t.summary) continue;
@@ -425,6 +426,11 @@ function buildXml(tasks) {
 		const priority = t.critical ? 900 : (t.milestone ? 800 : 500);
 		const isLeaf = !t.summary;
 		const workH = (t._assignments || []).reduce((s, a) => s + a.hours, 0);
+		const actualWorkH = workH * (pct / 100);
+		const remainWorkH = workH * (1 - pct / 100);
+		const durHours = isMilestone ? 0 : Math.max(workingDaysBetween(ymd(t._start), ymd(t._finish)), 1) * 8;
+		const actualDurH = durHours * (pct / 100);
+		const remainDurH = durHours * (1 - pct / 100);
 		const cost = Math.round((t._totalCost || 0) * 100) / 100;
 		const actualCost = Math.round((t._actualCost || 0) * 100) / 100;
 		const fixed = Math.round((t._fixedCost || 0) * 100) / 100;
@@ -448,13 +454,30 @@ function buildXml(tasks) {
           <Start>${fmt(bs, false)}</Start>
           <Finish>${fmt(bf, true)}</Finish>
           <Duration>${durationPt(bs, bf, false)}</Duration>
-        </Baseline>
-        <BaselineStart>${fmt(bs, false)}</BaselineStart>
-        <BaselineFinish>${fmt(bf, true)}</BaselineFinish>`;
+          <DurationFormat>7</DurationFormat>
+        </Baseline>`;
 		}
 
-		const actualStart = pct > 0 && !t.costOnly ? `<ActualStart>${start}</ActualStart>` : "";
-		const actualFinish = pct >= 100 && !t.costOnly ? `<ActualFinish>${finish}</ActualFinish>` : "";
+		/*
+		 * Ordem EXATA do XSD MSPDI (xs:sequence). Fora de ordem o JAXB do Libre
+		 * descarta PercentComplete/Actual* — por isso a coluna vinha zerada.
+		 */
+		const stopResume = pct > 0 && pct < 100
+			? `
+        <Stop>${STATUS_DATE}</Stop>
+        <Resume>${STATUS_DATE}</Resume>`
+			: "";
+		const actualStart = pct > 0 ? `<ActualStart>${start}</ActualStart>` : "";
+		const actualFinish = pct >= 100 ? `<ActualFinish>${finish}</ActualFinish>` : "";
+		const actualDur = pct > 0
+			? `<ActualDuration>${ptHours(actualDurH)}</ActualDuration>`
+			: `<ActualDuration>PT0H0M0S</ActualDuration>`;
+		const actualWork = `<ActualWork>${ptHours(actualWorkH)}</ActualWork>`;
+		const remainDur = `<RemainingDuration>${ptHours(remainDurH)}</RemainingDuration>`;
+		const remainWork = `<RemainingWork>${ptHours(remainWorkH)}</RemainingWork>`;
+		const constraintDate = t.snet
+			? `<ConstraintDate>${fmt(nextWorkdayOnOrAfter(parseYmd(t.snet)), false)}</ConstraintDate>`
+			: "";
 
 		return `
       <Task>
@@ -472,7 +495,7 @@ function buildXml(tasks) {
         <Finish>${finish}</Finish>
         <Duration>${durationPt(t._start, t._finish, isMilestone)}</Duration>
         <DurationFormat>7</DurationFormat>
-        <Work>${ptHours(workH)}</Work>
+        <Work>${ptHours(workH)}</Work>${stopResume}
         <Estimated>0</Estimated>
         <Milestone>${isMilestone ? 1 : 0}</Milestone>
         <Summary>${t.summary ? 1 : 0}</Summary>
@@ -487,17 +510,24 @@ function buildXml(tasks) {
         <PercentComplete>${pct}</PercentComplete>
         <PercentWorkComplete>${pct}</PercentWorkComplete>
         <Cost>${cost}</Cost>
-        <ActualCost>${actualCost}</ActualCost>
-        <RemainingCost>${Math.round((cost - actualCost) * 100) / 100}</RemainingCost>
+        <OvertimeCost>0</OvertimeCost>
+        <OvertimeWork>PT0H0M0S</OvertimeWork>
         ${actualStart}
         ${actualFinish}
+        ${actualDur}
+        <ActualCost>${actualCost}</ActualCost>
+        ${actualWork}
+        <RegularWork>${ptHours(workH)}</RegularWork>
+        ${remainDur}
+        <RemainingCost>${Math.round((cost - actualCost) * 100) / 100}</RemainingCost>
+        ${remainWork}
         <ConstraintType>${t._constraint || 0}</ConstraintType>
-        ${t.snet ? `<ConstraintDate>${fmt(nextWorkdayOnOrAfter(parseYmd(t.snet)), false)}</ConstraintDate>` : ""}
         <CalendarUID>-1</CalendarUID>
+        ${constraintDate}
         <Notes>${esc(t.notes || "")}</Notes>
         <Rollup>${t.summary ? 1 : 0}</Rollup>
-        <Active>1</Active>
-        <Manual>0</Manual>${baseline}${isLeaf ? deps : ""}
+        <PhysicalPercentComplete>${pct}</PhysicalPercentComplete>
+        <EarnedValueMethod>0</EarnedValueMethod>${isLeaf ? deps : ""}${baseline}
       </Task>`;
 	}).join("");
 
@@ -530,22 +560,26 @@ function buildXml(tasks) {
 		return t._assignments.map((a) => {
 			const cost = Math.round(a.hours * a.rate * 100) / 100;
 			const actual = Math.round(cost * (pct / 100) * 100) / 100;
+			const units = Math.round((a.units != null ? a.units : 1) * 10000) / 10000;
+			const remain = Math.round((cost - actual) * 100) / 100;
+			/* Ordem XSD Assignment: PercentWorkComplete → Actual* → Cost → Finish → Remaining → Start → Units → Work */
 			const xml = `
       <Assignment>
         <UID>${assignUid}</UID>
         <TaskUID>${idMap[t.id]}</TaskUID>
         <ResourceUID>${a.resourceId}</ResourceUID>
         <PercentWorkComplete>${pct}</PercentWorkComplete>
-        ${pct > 0 && !t.costOnly ? `<ActualStart>${start}</ActualStart>` : ""}
-        ${pct >= 100 && !t.costOnly ? `<ActualFinish>${finish}</ActualFinish>` : ""}
-        <Finish>${finish}</Finish>
-        <Start>${start}</Start>
-        <Units>${a.hours > 0 ? 1 : 0}</Units>
-        <Work>${ptHours(a.hours)}</Work>
-        <ActualWork>${ptHours(a.hours * (pct / 100))}</ActualWork>
-        <RemainingWork>${ptHours(a.hours * (1 - pct / 100))}</RemainingWork>
-        <Cost>${cost}</Cost>
         <ActualCost>${actual}</ActualCost>
+        ${pct >= 100 ? `<ActualFinish>${finish}</ActualFinish>` : ""}
+        ${pct > 0 ? `<ActualStart>${start}</ActualStart>` : ""}
+        <ActualWork>${ptHours(a.hours * (pct / 100))}</ActualWork>
+        <Cost>${cost}</Cost>
+        <Finish>${finish}</Finish>
+        <RemainingCost>${remain}</RemainingCost>
+        <RemainingWork>${ptHours(a.hours * (1 - pct / 100))}</RemainingWork>
+        <Start>${start}</Start>
+        <Units>${units}</Units>
+        <Work>${ptHours(a.hours)}</Work>
       </Assignment>`;
 			assignUid += 1;
 			return xml;
