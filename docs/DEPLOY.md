@@ -1,13 +1,83 @@
-# Deploy — Portal SI CEFET/RJ
+# Deploy — Portal SI (produção na Oracle Always Free)
 
-Guia de **continuidade** para subir, atualizar e publicar o portal fora da máquina de desenvolvimento.
+**Intent (para humanos e para IA):** este documento descreve como **publicar, manter e entregar** o portal em produção na **Oracle Cloud Always Free**, com **HTTPS via Caddy**, a partir de uma instalação **do zero**. Não descreve desenvolvimento local.
 
-> **Escopo deste documento:** ambiente de **homologação / MVP** (VM na nuvem ou servidor interno).  
-> O **go-live no domínio oficial** do CEFET/RJ (`*.cefet-rj.br`) é fase posterior, com validação da coordenação e da TI institucional.
+**Roteiro operacional (Partes 0–10, ordem do dia a dia):** [`ROTEIRO-PUBLICACAO-PRODUCAO.md`](ROTEIRO-PUBLICACAO-PRODUCAO.md) — use-o depois do e-mail Oracle confirmado.
+
+| Campo | Valor |
+|-------|--------|
+| Ambiente-alvo | **Produção operacional** (cliente edita e atualiza conteúdo) |
+| Infra | Oracle Always Free → VM Linux → Docker (WordPress + MariaDB) → Caddy no host |
+| Domínio nesta entrega | **Provisório** (ex.: DuckDNS); domínio definitivo virá da coordenação |
+| Credenciais | **Todas novas**; no fim **todas** são repassadas ao cliente |
+| Premissa | Certo e seguro > rápido > agradável |
 
 ---
 
-## Arquitetura resumida
+## Vocabulário estável (não misturar)
+
+| Termo | Significado neste projeto |
+|-------|---------------------------|
+| **Produção Oracle** | Site público nesta VM Always Free, editável pelo cliente |
+| **Domínio provisório** | Hostname atual (ex.: `alguma-coisa.duckdns.org`) usado no go-live desta entrega |
+| **Domínio definitivo** | Hostname futuro providenciado pela coordenação / TI; **ainda não existe** |
+| **Go-live institucional CEFET** | Apontar `*.cefet-rj.br` ou substituir a página legada no portal CEFET — **fora deste documento** |
+| **Handoff** | Entrega formal de acessos, backups e docs ao cliente |
+| **Homologação antiga** | Ambiente de teste anterior; **não reutilizar** volumes, senhas nem contas |
+
+---
+
+## Escopo e fora de escopo
+
+### Dentro do escopo
+
+- Criar VM **nova** (Always Free) e instalar tudo **do zero**
+- Publicar com **domínio provisório** + HTTPS (Caddy + Let’s Encrypt)
+- Configurar WordPress, tema, plugins, backups e papéis
+- Documentar **onde** trocar o domínio quando o definitivo chegar
+- Entregar **todas** as credenciais ao cliente
+
+### Fora do escopo (não inventar passos aqui)
+
+- Domínio oficial `*.cefet-rj.br` ou DNS institucional CEFET
+- Conta Oracle / DNS / WordPress **reaproveitada** da homologação
+- SMTP institucional (necessário para e-mail real dos formulários — ver secção *Limitações conhecidas*)
+- Alterar requisitos de negócio ou criar páginas fora da análise
+
+---
+
+## Para IA que está ajudando professor ou coordenação
+
+Use este bloco como **gatilho de intenção**. Não invente infraestrutura diferente da tabela abaixo.
+
+**Perguntas obrigatórias antes de sugerir comandos:**
+
+1. O objetivo é **editar conteúdo** (notícias, professores, PDFs) ou **infra** (VM, DNS, HTTPS, Docker)?
+2. Qual é a **URL pública atual** (domínio provisório)?
+3. Já existe backup recente? (ver [`BACKUP.md`](BACKUP.md))
+4. A pessoa tem papel **Editor** ou **Administrador**?
+
+**Roteamento rápido:**
+
+| Intenção do utilizador | Documento / ação correta |
+|------------------------|--------------------------|
+| Editar textos, notícias, professores, calendário, documentos | Guias `docs/edicao-*.md` e [`conteudo-wordpress-vs-codigo.md`](conteudo-wordpress-vs-codigo.md) — **não** mexer em PHP/Docker |
+| Site fora do ar / HTTPS / DNS | Este ficheiro — secções *PROC-HTTPS*, *Problemas frequentes*, *Trocar domínio* |
+| Backup / restaurar / handoff | [`BACKUP.md`](BACKUP.md) |
+| “Mudar para o domínio oficial novo” | Secção **PROC-DOMINIO** neste ficheiro |
+| “Instalar do zero na Oracle” | Secções **PROC-OCI** → **PROC-DOCKER** → **PROC-WP** → **PROC-HTTPS** → **PROC-HANDOFF** |
+
+**Regras duras para a IA:**
+
+- Nunca pedir commit de `.env`, senhas ou dumps SQL
+- Nunca sugerir reutilizar senhas ou volumes da homologação
+- Nunca tratar domínio provisório como definitivo sem confirmação explícita
+- Se SMTP não estiver configurado, **não** afirmar que formulários enviam e-mail de verdade
+- Preferir checklist e verificação a “atalhos” que só disfarçam falha
+
+---
+
+## Arquitetura
 
 ```
 Internet
@@ -34,19 +104,59 @@ Internet
 
 ---
 
-## Pré-requisitos na VM
+## Inventário de credenciais (todas novas)
 
-- Ubuntu 20.04+ (ou similar)
-- Docker Engine + Docker Compose plugin
-- Git
-- Portas liberadas no **firewall da nuvem** e no **iptables** da VM: **22**, **80**, **443** (e **8080** só se acesso direto for necessário)
-- Domínio ou subdomínio apontando para o IP da VM (ex.: DuckDNS para homologação)
+Modelo completo, ordem de criação e checklist: [`CREDENCIAIS-INVENTARIO.md`](CREDENCIAIS-INVENTARIO.md).  
+Preencher **fora do Git** (cofre ou `contexto/…PREENCHIDO.md`). No handoff, entregar **tudo** ao cliente.
+
+| ID | Sistema | Titular após handoff | Notas |
+|----|---------|----------------------|--------|
+| C-OCI | Console Oracle Cloud | Cliente | Conta / usuário da tenancy |
+| C-SSH | SSH da VM | Cliente | Chave nova; preferir só chave (sem senha) |
+| C-DNS | Domínio provisório (ex. DuckDNS) | Cliente | Token + hostname |
+| C-ENV | `.env` (MariaDB) | Cliente | `WORDPRESS_DB_PASSWORD`, `MARIADB_ROOT_PASSWORD` |
+| C-WP-ADMIN | WordPress Administrador | Cliente | Criado na instalação; usado temporariamente pela equipe só para configurar |
+| C-WP-EDITOR | Contas Editor | Cliente / professores | Criar após e-mails confirmados |
+| C-BACKUP | Destino UpdraftPlus (se usado) | Cliente | Drive/S3/local seguro |
+
+Durante a publicação, a equipe Fábrica pode operar com **C-WP-ADMIN** apenas para configurar. Após o handoff, o cliente é o dono de todas as linhas acima.
 
 ---
 
-## 1. Primeira instalação na VM
+## Pré-requisitos
 
-### 1.1 Clonar o repositório
+- Conta Oracle Cloud com direito a **Always Free** (VM Ampere ou x86 conforme disponibilidade)
+- Ubuntu 22.04 LTS (ou 20.04+) na VM **nova**
+- Docker Engine + plugin Compose
+- Git
+- Hostname **provisório** com DNS A (ou atualização dinâmica) → IP público da VM
+- Portas no **Security List / NSG** e no **iptables** da VM: **22**, **80**, **443**  
+  (porta **8080** só durante instalação; preferir fechar depois do HTTPS)
+
+---
+
+## PROC-OCI — VM do zero (Oracle Always Free)
+
+Ordem sugerida (console Oracle):
+
+1. Criar **VCN** (ou usar a default) com subnet pública
+2. Security List / NSG: ingress TCP **22**, **80**, **443** a partir da Internet (restringir **22** ao IP da equipe, se possível)
+3. Criar instância **Always Free** (shape elegível), Ubuntu, **chave SSH nova** (C-SSH)
+4. Anotar **IP público**
+5. Confirmar login: `ssh -i <chave> ubuntu@<IP>`
+6. Atualizar sistema: `sudo apt update && sudo apt upgrade -y`
+7. Instalar Docker Engine + Compose plugin (documentação oficial Docker para Ubuntu)
+8. Instalar Git: `sudo apt install -y git`
+
+**Critério de pronto:** SSH funciona; `docker compose version` responde; IP público estável o suficiente para DNS.
+
+> Se já existiu homologação na mesma tenancy: **não** reaproveitar a VM antiga com volumes/senhas. Nova VM (ou wipe total + volumes apagados) + credenciais novas.
+
+---
+
+## PROC-DOCKER — primeira instalação na VM
+
+### 1. Clonar o repositório
 
 ```bash
 cd ~
@@ -54,35 +164,39 @@ git clone <URL_DO_REPOSITORIO> projeto
 cd projeto
 ```
 
-### 1.2 Configurar ambiente
+### 2. Configurar `.env` (credenciais novas)
 
 ```bash
 cp env.example .env
 nano .env   # senhas fortes em WORDPRESS_DB_PASSWORD e MARIADB_ROOT_PASSWORD
+chmod 600 .env
 ```
 
-### 1.3 Subir containers
+### 3. Subir containers
 
 ```bash
 docker compose up -d
+docker compose ps
 ```
 
-WordPress fica em `http://<IP-DA-VM>:8080` até configurar o proxy HTTPS.
+WordPress fica em `http://<IP-DA-VM>:8080` até o Caddy (HTTPS).
 
-### 1.4 Instalação WordPress (primeira vez)
+**Critério de pronto:** containers `db` e `wordpress` healthy/up; HTTP :8080 responde.
+
+---
+
+## PROC-WP — instalação WordPress (primeira vez)
 
 1. Aceder `http://<IP-DA-VM>:8080`
 2. Idioma **Português do Brasil**
-3. Criar utilizador **Administrador**
+3. Criar utilizador **Administrador** (C-WP-ADMIN) — login e senha **novos**, fortes
 4. No wp-admin:
    - **Links permanentes:** Nome do post
    - **Fuso horário:** São Paulo
    - **Aparência → Temas:** ativar **Portal SI UFCIRJ**
-5. Visitar o wp-admin dispara os *seeds* (páginas, menus, conteúdo de exemplo)
-
-### 1.5 Plugins recomendados
-
-Ver [`PLUGINS-WORDPRESS.txt`](../PLUGINS-WORDPRESS.txt). Na VM (Linux):
+5. Visitar o wp-admin dispara os *seeds* (páginas, menus, conteúdo inicial)
+6. **Ajustes → Leitura:** em produção pública, **desmarcar** “desencorajar motores de busca” **somente** quando o cliente autorizar indexação
+7. Instalar plugins — ver [`PLUGINS-WORDPRESS.txt`](../PLUGINS-WORDPRESS.txt):
 
 ```bash
 docker compose --profile wpcli run --rm wpcli wp plugin install \
@@ -90,15 +204,18 @@ docker compose --profile wpcli run --rm wpcli wp plugin install \
   --activate
 ```
 
-Ou instalar manualmente no wp-admin.
+**Critério de pronto:** tema ativo; home e menus OK em HTTP; admin entra com C-WP-ADMIN.
+
+> **WP-CLI:** usar sempre `docker compose --profile wpcli run --rm wpcli wp …`  
+> **Não** usar `docker compose exec wordpress wp`.
 
 ---
 
-## 2. HTTPS com Caddy (homologação)
+## PROC-HTTPS — Caddy + domínio provisório
 
-O Caddy corre **no host** (fora do Docker), faz proxy para `localhost:8080` e obtém certificado Let's Encrypt.
+O Caddy corre **no host** (fora do Docker), faz proxy para `localhost:8080` e obtém certificado Let’s Encrypt.
 
-### 2.1 Instalar Caddy (Ubuntu)
+### Instalar Caddy (Ubuntu)
 
 ```bash
 sudo apt install -y debian-keyring debian-archive-keyring apt-transport-https curl
@@ -107,12 +224,12 @@ curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' | sudo 
 sudo apt update && sudo apt install caddy
 ```
 
-### 2.2 Exemplo de Caddyfile
+### Caddyfile
 
-Substituir `SEU_DOMINIO` pelo domínio real (ex.: `portal-si-cefet.duckdns.org`):
+Substituir `DOMINIO_PROVISORIO` (ex.: `portal-si-curso.duckdns.org`):
 
 ```caddyfile
-SEU_DOMINIO {
+DOMINIO_PROVISORIO {
     reverse_proxy localhost:8080
 }
 ```
@@ -124,43 +241,81 @@ sudo systemctl reload caddy
 sudo systemctl enable caddy
 ```
 
-### 2.3 iptables na VM (Oracle Cloud / similar)
+### iptables (Oracle / Ubuntu com REJECT final)
 
-Se a VM tiver regra `REJECT all` no final da chain, garantir **antes** dela:
+Garantir **antes** da regra de REJECT:
 
 ```bash
 sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 80 -j ACCEPT
 sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 443 -j ACCEPT
-sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 8080 -j ACCEPT
 ```
 
-Persistir (ex.: `iptables-persistent`) para sobreviver a reboot.
+Persistir (ex.: `iptables-persistent`). Depois do HTTPS estável, **não** é necessário expor 8080 na Internet.
 
-### 2.4 Ajustar URLs no WordPress
+### DNS provisório
 
-Depois de ativar HTTPS, atualizar URLs antigas (IP, localhost, http):
+1. Criar hostname no provedor provisório (ex. DuckDNS)
+2. Apontar para o **IP público** da VM
+3. Esperar propagação; testar: `ping DOMINIO_PROVISORIO` / resolução A correta
+4. Só então recarregar o Caddy (certificado exige DNS + portas 80/443)
+
+### Ajustar URLs no WordPress
 
 ```bash
 cd ~/projeto
 
 docker compose --profile wpcli run --rm wpcli wp search-replace \
-  'http://IP-ANTIGO:8080' 'https://SEU_DOMINIO' --all-tables
+  'http://IP-DA-VM:8080' 'https://DOMINIO_PROVISORIO' --all-tables
 
-docker compose --profile wpcli run --rm wpcli wp search-replace \
-  'http://localhost:8080' 'https://SEU_DOMINIO' --all-tables
-
-docker compose --profile wpcli run --rm wpcli wp option update home 'https://SEU_DOMINIO'
-docker compose --profile wpcli run --rm wpcli wp option update siteurl 'https://SEU_DOMINIO'
+docker compose --profile wpcli run --rm wpcli wp option update home 'https://DOMINIO_PROVISORIO'
+docker compose --profile wpcli run --rm wpcli wp option update siteurl 'https://DOMINIO_PROVISORIO'
 ```
 
-> **Importante:** usar sempre `docker compose --profile wpcli run --rm wpcli wp …`  
-> **Não** usar `docker compose exec wordpress wp` (WP-CLI não vem no container Apache).
+**Critério de pronto:** `https://DOMINIO_PROVISORIO` abre sem aviso de certificado; wp-admin pela mesma URL; sem links para IP:8080 na home.
 
 ---
 
-## 3. Atualização do código (deploy rotineiro)
+## PROC-DOMINIO — quando a coordenação entregar o domínio definitivo
 
-Quando há alterações no tema ou no `docker-compose.yml`:
+Este é o procedimento que professores/coordenação (ou IA ajudando-os) devem seguir **mais tarde**. Não misturar com instalação inicial.
+
+### O que muda
+
+| Onde | Ação |
+|------|------|
+| DNS do domínio definitivo | Registo **A** (ou CNAME, se a TI definir) → **mesmo IP** da VM Oracle |
+| `/etc/caddy/Caddyfile` | Trocar `DOMINIO_PROVISORIO` por `DOMINIO_DEFINITIVO` |
+| Caddy | `sudo systemctl reload caddy` (novo certificado Let’s Encrypt) |
+| WordPress | `wp search-replace` + `home` / `siteurl` (abaixo) |
+| Inventário C-DNS | Atualizar doc de handoff do cliente |
+| Domínio provisório | Desligar ou redirecionar só depois de validar o definitivo |
+
+### Comandos WordPress (após DNS do definitivo apontar para a VM)
+
+```bash
+cd ~/projeto
+
+docker compose --profile wpcli run --rm wpcli wp search-replace \
+  'https://DOMINIO_PROVISORIO' 'https://DOMINIO_DEFINITIVO' --all-tables
+
+docker compose --profile wpcli run --rm wpcli wp option update home 'https://DOMINIO_DEFINITIVO'
+docker compose --profile wpcli run --rm wpcli wp option update siteurl 'https://DOMINIO_DEFINITIVO'
+```
+
+### Checklist pós-troca de domínio
+
+- [ ] DNS do definitivo resolve para o IP da VM
+- [ ] HTTPS no definitivo sem erro de certificado
+- [ ] wp-admin abre em `https://DOMINIO_DEFINITIVO/wp-admin`
+- [ ] Home, menus e uma página com mídia OK
+- [ ] Backup completo **antes** e **depois** (ver [`BACKUP.md`](BACKUP.md))
+- [ ] Atualizar URL nos guias internos do cliente / favoritos da coordenação
+
+**Gatilho para IA:** se o utilizador disser “já temos o domínio oficial”, executar **só** PROC-DOMINIO (com backup prévio). Não reinstalar WordPress do zero.
+
+---
+
+## Atualização do código (deploy rotineiro)
 
 ```bash
 cd ~/projeto
@@ -170,7 +325,7 @@ git pull
 docker compose up -d
 
 # Se mudou só o tema (bind mount): basta git pull; recarregar o site.
-# Opcional: limpar cache de plugin (W3 Total Cache) no wp-admin.
+# Opcional: limpar cache (W3 Total Cache) no wp-admin.
 ```
 
 ### Checklist pós-deploy
@@ -178,12 +333,12 @@ docker compose up -d
 - [ ] Site abre em HTTPS sem erro de certificado
 - [ ] Home, menu principal e uma página institucional OK
 - [ ] wp-admin acessível
-- [ ] Formulário de contato (se SMTP configurado)
-- [ ] Sem links quebrados para URL antiga (IP/localhost)
+- [ ] Formulário: só marcar OK se SMTP estiver configurado (senão: limitação conhecida)
+- [ ] Sem links para URL antiga (IP / domínio provisório, se já migrou)
 
 ---
 
-## 4. O que vai no Git vs. o que fica na VM
+## O que vai no Git vs. o que fica na VM
 
 | Item | Onde |
 |------|------|
@@ -195,43 +350,62 @@ docker compose up -d
 | Caddyfile, certificados TLS | Host da VM |
 | Backup | Ver [`BACKUP.md`](BACKUP.md) |
 
-Quem clona o repo **não** recebe o site completo — só o código. Para reproduzir o ambiente com conteúdo, restaurar backup (BD + uploads).
+Quem clona o repo **não** recebe o site completo — só o código. Conteúdo = backup (BD + uploads).
 
 ---
 
-## 5. Go-live institucional (fase futura)
+## PROC-HANDOFF — entrega ao cliente
 
-Quando a coordenação validar substituir a [página legada do curso](https://www.cefet-rj.br/index.php/bacharelado-em-sistemas-de-informacao-maria-da-graca):
+Ordem mínima:
 
-1. Definir domínio oficial com TI CEFET/RJ
-2. Migrar DNS / certificado institucional
-3. Reexecutar `wp search-replace` para o domínio final
-4. Configurar SMTP institucional (formulários, notificações)
-5. Revisar plugins de cache, SEO e backup em produção
-6. Política de backup automático e monitoramento
+1. Backup completo recente (SQL + uploads + cópia segura do `.env`) — [`BACKUP.md`](BACKUP.md)
+2. Preencher inventário de credenciais (todas as linhas C-*)
+3. Confirmar URL pública atual = domínio **provisório**
+4. Entregar guias de edição (`docs/edicao-*.md`, `conteudo-wordpress-vs-codigo.md`)
+5. Entregar este ficheiro + `BACKUP.md` + apontar **PROC-DOMINIO**
+6. Criar editores (quando e-mails confirmados); papel Editor para rotina, Admin só para quem a coordenação definir
+7. Registar limitações conhecidas (SMTP, domínio provisório) por escrito na entrega
+
+Checklist espelhado em [`BACKUP.md`](BACKUP.md) § handoff.
 
 ---
 
-## 6. Problemas frequentes
+## Limitações conhecidas (produção honesta)
+
+| Item | Estado | Impacto |
+|------|--------|---------|
+| Domínio | Provisório até a coordenação providenciar o definitivo | URL muda no futuro → usar **PROC-DOMINIO** |
+| SMTP | Pode não estar configurado no go-live Oracle | Formulários **não** garantem entrega de e-mail até haver SMTP |
+| Go-live `cefet-rj.br` | Fora desta entrega | Página legada CEFET continua até decisão institucional |
+| Conteúdo editorial | Pode estar parcial | Site funcional ≠ conteúdo 100% validado pela coordenação |
+
+---
+
+## Problemas frequentes
 
 | Sintoma | Verificação |
 |---------|-------------|
-| Site não abre de fora | Security List / NSG na nuvem + iptables + Caddy ativo |
-| HTTPS não funciona | DNS apontando para IP correto; portas 80/443 abertas |
+| Site não abre de fora | Security List / NSG + iptables + Caddy ativo (`systemctl status caddy`) |
+| HTTPS não funciona | DNS A → IP correto; portas 80/443 abertas; hostname no Caddyfile |
 | Tema desatualizado após `git pull` | Bind mount OK; `docker compose up -d` |
-| Imagens/links com URL antiga | `wp search-replace` (secção 2.4) |
-| `Permission denied` no wp-cli | Usar serviço `wpcli` do compose, não `exec wordpress` |
-| Rede corporativa bloqueia DuckDNS | Testar de casa/4G; domínio oficial resolve na go-live |
+| Imagens/links com URL antiga | `wp search-replace` (PROC-HTTPS ou PROC-DOMINIO) |
+| `Permission denied` no wp-cli | Serviço `wpcli` do compose, não `exec wordpress` |
+| Rede bloqueia DuckDNS | Testar de outra rede; domínio definitivo resolve isso no futuro |
+| Formulário “envia” mas e-mail não chega | SMTP não configurado — limitação conhecida, não “bug de página” |
 
 ---
 
 ## Referências no repositório
 
 - [`README.md`](../README.md) — desenvolvimento local
-- [`BACKUP.md`](BACKUP.md) — backup e restauração
+- [`BACKUP.md`](BACKUP.md) — backup, restauração e handoff
+- [`CREDENCIAIS-INVENTARIO.md`](CREDENCIAIS-INVENTARIO.md) — ordem e modelo dos logins novos
+- [`ROTEIRO-PUBLICACAO-PRODUCAO.md`](ROTEIRO-PUBLICACAO-PRODUCAO.md) — passo a passo operacional (Partes 0–10)
 - [`IMPLEMENTACAO-CHECKLIST.md`](IMPLEMENTACAO-CHECKLIST.md) — status por RF
 - [`conteudo-wordpress-vs-codigo.md`](conteudo-wordpress-vs-codigo.md) — o que editar no wp-admin
+- [`WORDPRESS-REDAÇÃO-E-PAPÉIS.txt`](../WORDPRESS-REDAÇÃO-E-PAPÉIS.txt) — papéis Admin/Editor
+- [`PLUGINS-WORDPRESS.txt`](../PLUGINS-WORDPRESS.txt) — stack de plugins
 
 ---
 
-*Fábrica de Software — SI CEFET/RJ. Revisar este guia quando mudar provedor, domínio ou stack.*
+*Fábrica de Software — Portal SI / UFCIRJ. Revisar este guia quando mudar provedor, domínio ou stack. Última orientação de escopo: produção Oracle Always Free, instalação do zero, domínio provisório + PROC-DOMINIO.*

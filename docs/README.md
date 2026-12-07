@@ -30,8 +30,10 @@ A pasta `contexto/` na raiz do repositório permanece no `.gitignore` (materiais
 
 | Documento | Conteúdo |
 |-----------|----------|
-| [**DEPLOY.md**](DEPLOY.md) | **Deploy** — VM, Docker, Caddy/HTTPS, atualização do tema, go-live |
-| [**BACKUP.md**](BACKUP.md) | **Backup e restauração** — BD, uploads, handoff para novo dev |
+| [**DEPLOY.md**](DEPLOY.md) | **Produção Oracle** — VM Always Free do zero, Caddy/HTTPS, domínio provisório → definitivo, handoff (legível por IA) |
+| [**ROTEIRO-PUBLICACAO-PRODUCAO.md**](ROTEIRO-PUBLICACAO-PRODUCAO.md) | **Roteiro operacional** — Partes 0–10 (o que fazer, passo a passo, critérios de feito) |
+| [**CREDENCIAIS-INVENTARIO.md**](CREDENCIAIS-INVENTARIO.md) | **Logins novos** — ordem C-OCI→…→C-WP-EDITOR; modelo sem senhas (cópia preenchida fora do Git) |
+| [**BACKUP.md**](BACKUP.md) | **Backup e restauração** — BD, uploads, frequência em produção, handoff ao cliente |
 
 ## Editorial vs código (obrigatório para a equipe)
 

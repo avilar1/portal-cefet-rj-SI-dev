@@ -172,8 +172,10 @@ Resumo:
 | [`docs/referencias/`](docs/referencias/) | Requisitos, heurísticas, layouts MVP |
 | [`docs/README.md`](docs/README.md) | Índice da pasta docs |
 | [`docs/IMPLEMENTACAO-CHECKLIST.md`](docs/IMPLEMENTACAO-CHECKLIST.md) | **Status por RF** — entregue, parcial e evolução |
-| [`docs/DEPLOY.md`](docs/DEPLOY.md) | **Deploy** — homologação, HTTPS, atualização na VM |
-| [`docs/BACKUP.md`](docs/BACKUP.md) | **Backup** — BD, uploads, restauração e handoff |
+| [`docs/DEPLOY.md`](docs/DEPLOY.md) | **Produção Oracle** — Always Free do zero, HTTPS/Caddy, domínio provisório, handoff |
+| [`docs/CREDENCIAIS-INVENTARIO.md`](docs/CREDENCIAIS-INVENTARIO.md) | **Credenciais** — ordem dos logins novos (modelo sem senhas no Git) |
+| [`docs/ROTEIRO-PUBLICACAO-PRODUCAO.md`](docs/ROTEIRO-PUBLICACAO-PRODUCAO.md) | **Roteiro** — Partes 0–10 da publicação em produção |
+| [`docs/BACKUP.md`](docs/BACKUP.md) | **Backup** — BD, uploads, restauração e handoff ao cliente |
 | [`docs/conteudo-wordpress-vs-codigo.md`](docs/conteudo-wordpress-vs-codigo.md) | **WP vs código** — seed, Sobre o Curso, quem edita o quê |
 | [`REQUISITOS-PRIORIDADE.txt`](REQUISITOS-PRIORIDADE.txt) | RFs Alta resumidos |
 | `PLUGINS-WORDPRESS.txt` | Stack e checklist |

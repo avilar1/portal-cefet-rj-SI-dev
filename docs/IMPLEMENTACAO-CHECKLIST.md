@@ -102,7 +102,7 @@ Prioridade Alta: [`REQUISITOS-PRIORIDADE.txt`](../REQUISITOS-PRIORIDADE.txt)
 | RF12 | Import professores | ✅ | Modelo `docs/modelo-professores.csv` |
 | RNF03–07 | A11y, LGPD, DS gov.br | 🟡 | Privacidade + Termos de Uso no rodapé; a11y/DS contínuos |
 
-**Operação:** deploy e backup documentados em [`DEPLOY.md`](DEPLOY.md) e [`BACKUP.md`](BACKUP.md).
+**Operação:** produção Oracle (Always Free, do zero) e backup documentados em [`DEPLOY.md`](DEPLOY.md) e [`BACKUP.md`](BACKUP.md). Domínio oficial institucional (`*.cefet-rj.br`) permanece fase posterior.
 
 ---
 

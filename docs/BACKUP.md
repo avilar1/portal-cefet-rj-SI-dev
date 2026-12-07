@@ -1,9 +1,10 @@
-# Backup e restauração — Portal SI CEFET/RJ
+# Backup e restauração — Portal SI (produção)
 
 Guia para **preservar e repassar** o site completo (conteúdo + mídia + banco), não apenas o código do Git.
 
 > O repositório Git contém o **tema** e a **infra Docker**.  
-> Páginas, notícias, professores, uploads e plugins ficam nos **volumes Docker** — sem backup, um novo desenvolvedor não vê o mesmo portal.
+> Páginas, notícias, professores, uploads e plugins ficam nos **volumes Docker** — sem backup, quem assume o portal **não** vê o mesmo site.  
+> Em produção Oracle, o handoff ao cliente **exige** backup datado + inventário de credenciais (ver [`DEPLOY.md`](DEPLOY.md) — PROC-HANDOFF).
 
 ---
 
@@ -84,7 +85,7 @@ Com **UpdraftPlus** instalado ([`PLUGINS-WORDPRESS.txt`](../PLUGINS-WORDPRESS.tx
 1. wp-admin → **Configurações → UpdraftPlus Backups**
 2. **Fazer backup agora** (base de dados + plugins + uploads + temas)
 3. Descarregar os ficheiros gerados
-4. Agendar backup semanal (recomendado em homologação/produção)
+4. Agendar backup **diário** em produção (mínimo semanal se o destino ainda estiver a ser definido)
 
 Útil para equipe não técnica; o backup manual acima continua válido para migração entre VMs.
 
@@ -154,22 +155,30 @@ docker compose --profile wpcli run --rm wpcli wp option update siteurl 'http://l
 
 | Ambiente | Frequência | Retenção |
 |----------|------------|----------|
-| **Homologação (MVP)** | Semanal + antes de demo/apresentação | Últimas 4 cópias |
-| **Produção (go-live)** | Diário automático | 30 dias + mensal |
-| **Antes de migração** | Backup completo imediato | Até validação |
+| **Produção Oracle (entrega ao cliente)** | Diário automático (UpdraftPlus ou cron) | 30 dias + 1 mensal |
+| **Antes de troca de domínio (PROC-DOMINIO)** | Backup completo imediato | Até validação do domínio novo |
+| **Antes de handoff** | Backup completo + cópia segura do `.env` | Guardar com o pacote de entrega |
+
+> Homologação antiga: não misturar backups de teste com produção. Em dúvida, rotular ficheiros com data e ambiente (`prod-`, `teste-`).
 
 ---
 
-## 6. Checklist de continuidade (handoff)
+## 6. Checklist de continuidade (handoff ao cliente)
 
-Entregar à pessoa que assume o projeto:
+Alinhado a **PROC-HANDOFF** em [`DEPLOY.md`](DEPLOY.md) e ao modelo [`CREDENCIAIS-INVENTARIO.md`](CREDENCIAIS-INVENTARIO.md). Entregar **todas** as credenciais novas — a equipe não retém “conta secreta” de produção.
 
-- [ ] Acesso SSH à VM (ou documento de solicitação à TI)
-- [ ] Cópia recente do `.env` (cofre de senhas)
-- [ ] Backup SQL + uploads datado
-- [ ] URL pública atual e domínio DNS
-- [ ] Utilizador admin WordPress (ou procedimento de reset via WP-CLI)
-- [ ] Este ficheiro + [`DEPLOY.md`](DEPLOY.md)
+**Gatilho para IA:** se o utilizador pedir “passar o site / entregar acessos / handoff”, use esta lista + o inventário C-*; não invente reinstalação.
+
+- [ ] Acesso SSH à VM (chave C-SSH) + IP público
+- [ ] Acesso console Oracle (C-OCI), se a tenancy for do cliente
+- [ ] Credenciais do domínio **provisório** (C-DNS) + nota de que o **definitivo** usa PROC-DOMINIO
+- [ ] Cópia recente do `.env` (C-ENV) em cofre de senhas — **nunca** no Git
+- [ ] Backup SQL + uploads datado (secções 1.1–1.2)
+- [ ] URL pública atual (HTTPS do provisório)
+- [ ] Utilizador **Administrador** WordPress (C-WP-ADMIN) + editores (C-WP-EDITOR), se criados
+- [ ] Destino/agenda de backup (C-BACKUP), se UpdraftPlus estiver configurado
+- [ ] Este ficheiro + [`DEPLOY.md`](DEPLOY.md) (incl. PROC-DOMINIO e limitações: SMTP, domínio provisório)
+- [ ] Guias de edição: `edicao-*.md` e [`conteudo-wordpress-vs-codigo.md`](conteudo-wordpress-vs-codigo.md)
 
 ### Reset de senha admin (emergência)
 
@@ -178,7 +187,7 @@ docker compose --profile wpcli run --rm wpcli wp user update admin \
   --user_pass='NovaSenhaForte'
 ```
 
-Substituir `admin` pelo login real.
+Substituir `admin` pelo login real. Após reset, atualizar o inventário de credenciais do cliente.
 
 ---
 
