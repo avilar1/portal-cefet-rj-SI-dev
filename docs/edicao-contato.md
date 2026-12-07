@@ -18,7 +18,10 @@ Guia para coordenação e editores (RF27, RF29).
 |-------|------------|
 | Resumo da página | Intro abaixo do título |
 | Coordenador(a), cargo, telefone, e-mail | Destaque da coordenação + rodapé + **Sobre o Curso** (`#coordenacao`) |
+| Vice-coordenação (nome, cargo, telefone, e-mail) | Mesma caixa — **editável a qualquer momento** pela coordenação/editores |
 | Horário, local, endereço | Bloco «Atendimento presencial» |
+
+**Vice-coordenação:** quando houver nomeação ou troca, atualize só estes campos no wp-admin — não é preciso pedir alteração de código à Fábrica.
 
 O **mapa** reutiliza o campus Maria da Graça (mesmo de Infraestrutura). Links úteis e ouvidoria estão em `data/contato.php` (deploy técnico).
 

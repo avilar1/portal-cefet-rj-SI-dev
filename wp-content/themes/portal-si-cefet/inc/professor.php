@@ -2,8 +2,8 @@
 /**
  * Corpo docente — CPT Professor (RF08). Importação CSV em professor-import.php (RF12).
  *
- * Campos mínimos: nome (título), foto (imagem destacada), Lattes.
- * Opcionais: e-mail, formação, biografia, linhas de pesquisa — só aparecem se preenchidos.
+ * Campos mínimos: nome (título), foto (imagem destacada), currículo (Lattes ou Integra).
+ * Opcionais: e-mail, regime, formação, biografia, linhas de pesquisa — só aparecem se preenchidos.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -15,9 +15,27 @@ const PORTAL_SI_CORPO_DOCENTE_SLUG  = 'corpo-docente';
 
 const PORTAL_SI_PROFESSOR_LATTES_META   = '_portal_professor_lattes';
 const PORTAL_SI_PROFESSOR_EMAIL_META    = '_portal_professor_email';
+const PORTAL_SI_PROFESSOR_REGIME_META   = '_portal_professor_regime';
 const PORTAL_SI_PROFESSOR_FORMATION_META = '_portal_professor_formation';
 const PORTAL_SI_PROFESSOR_BIO_META      = '_portal_professor_biography';
 const PORTAL_SI_PROFESSOR_LINES_META    = '_portal_professor_research_lines';
+
+/**
+ * Rótulo do link de currículo (Lattes, Integra ou genérico).
+ *
+ * @param string $url URL do currículo.
+ * @return string
+ */
+function portal_si_professor_curriculo_label( $url ) {
+	$url = strtolower( (string) $url );
+	if ( false !== strpos( $url, 'integra.' ) ) {
+		return __( 'Currículo Integra', 'portal-si-cefet' );
+	}
+	if ( false !== strpos( $url, 'lattes' ) ) {
+		return __( 'Currículo Lattes', 'portal-si-cefet' );
+	}
+	return __( 'Currículo', 'portal-si-cefet' );
+}
 
 /**
  * Registra CPT Professor.
@@ -82,12 +100,13 @@ function portal_si_professor_render_meta_box( $post ) {
 
 	$lattes    = get_post_meta( $post->ID, PORTAL_SI_PROFESSOR_LATTES_META, true );
 	$email     = get_post_meta( $post->ID, PORTAL_SI_PROFESSOR_EMAIL_META, true );
+	$regime    = get_post_meta( $post->ID, PORTAL_SI_PROFESSOR_REGIME_META, true );
 	$formation = get_post_meta( $post->ID, PORTAL_SI_PROFESSOR_FORMATION_META, true );
 	$bio       = get_post_meta( $post->ID, PORTAL_SI_PROFESSOR_BIO_META, true );
 	$lines     = get_post_meta( $post->ID, PORTAL_SI_PROFESSOR_LINES_META, true );
 	?>
 	<p class="description portal-professor-admin-help">
-		<?php esc_html_e( 'Mínimo recomendado: nome (título acima), foto (imagem destacada à direita) e link Lattes. Demais campos são opcionais e só aparecem no site se preenchidos. Importação em lote: Professores → Importar planilha.', 'portal-si-cefet' ); ?>
+		<?php esc_html_e( 'Mínimo recomendado: nome (título acima), foto (imagem destacada à direita) e link de currículo (Lattes ou Integra). Demais campos são opcionais e só aparecem no site se preenchidos. Importação em lote: Professores → Importar planilha.', 'portal-si-cefet' ); ?>
 	</p>
 	<table class="form-table">
 		<tr>
@@ -97,9 +116,16 @@ function portal_si_professor_render_meta_box( $post ) {
 			</td>
 		</tr>
 		<tr>
-			<th scope="row"><label for="portal_professor_lattes"><?php esc_html_e( 'Currículo Lattes', 'portal-si-cefet' ); ?></label></th>
+			<th scope="row"><label for="portal_professor_lattes"><?php esc_html_e( 'Currículo (Lattes ou Integra)', 'portal-si-cefet' ); ?></label></th>
 			<td>
-				<input type="url" class="large-text" id="portal_professor_lattes" name="portal_professor_lattes" value="<?php echo esc_attr( (string) $lattes ); ?>" placeholder="https://lattes.cnpq.br/..." />
+				<input type="url" class="large-text" id="portal_professor_lattes" name="portal_professor_lattes" value="<?php echo esc_attr( (string) $lattes ); ?>" placeholder="https://lattes.cnpq.br/... ou https://integra.cefet-rj.br/p/..." />
+				<p class="description"><?php esc_html_e( 'Aceita URL do CNPq Lattes ou do perfil Integra da instituição.', 'portal-si-cefet' ); ?></p>
+			</td>
+		</tr>
+		<tr>
+			<th scope="row"><label for="portal_professor_regime"><?php esc_html_e( 'Regime', 'portal-si-cefet' ); ?></label></th>
+			<td>
+				<input type="text" class="large-text" id="portal_professor_regime" name="portal_professor_regime" value="<?php echo esc_attr( (string) $regime ); ?>" placeholder="<?php esc_attr_e( 'Ex.: Integral (DE), Substituto (40hr.s)', 'portal-si-cefet' ); ?>" />
 			</td>
 		</tr>
 		<tr>
@@ -151,6 +177,9 @@ function portal_si_professor_save_meta_box( $post_id ) {
 
 	$email = isset( $_POST['portal_professor_email'] ) ? sanitize_email( wp_unslash( $_POST['portal_professor_email'] ) ) : '';
 	update_post_meta( $post_id, PORTAL_SI_PROFESSOR_EMAIL_META, $email );
+
+	$regime = isset( $_POST['portal_professor_regime'] ) ? sanitize_text_field( wp_unslash( $_POST['portal_professor_regime'] ) ) : '';
+	update_post_meta( $post_id, PORTAL_SI_PROFESSOR_REGIME_META, $regime );
 
 	update_post_meta(
 		$post_id,
@@ -231,29 +260,32 @@ function portal_si_professor_to_array( $post ) {
 	$lines_raw = (string) get_post_meta( $post->ID, PORTAL_SI_PROFESSOR_LINES_META, true );
 	$lattes    = (string) get_post_meta( $post->ID, PORTAL_SI_PROFESSOR_LATTES_META, true );
 	$email     = (string) get_post_meta( $post->ID, PORTAL_SI_PROFESSOR_EMAIL_META, true );
+	$regime    = (string) get_post_meta( $post->ID, PORTAL_SI_PROFESSOR_REGIME_META, true );
 
 	$thumb_id = get_post_thumbnail_id( $post->ID );
 	$photo    = $thumb_id ? wp_get_attachment_image_url( $thumb_id, 'medium_large' ) : '';
 
 	return array(
-		'id'             => (int) $post->ID,
-		'name'           => get_the_title( $post ),
-		'slug'           => $post->post_name,
-		'url'            => get_permalink( $post ),
-		'excerpt'        => has_excerpt( $post ) ? get_the_excerpt( $post ) : '',
-		'photo_url'      => $photo ? (string) $photo : '',
-		'photo_alt'      => $photo ? sprintf(
+		'id'              => (int) $post->ID,
+		'name'            => get_the_title( $post ),
+		'slug'            => $post->post_name,
+		'url'             => get_permalink( $post ),
+		'excerpt'         => has_excerpt( $post ) ? get_the_excerpt( $post ) : '',
+		'photo_url'       => $photo ? (string) $photo : '',
+		'photo_alt'       => $photo ? sprintf(
 			/* translators: %s: professor name */
 			__( 'Foto de %s', 'portal-si-cefet' ),
 			get_the_title( $post )
 		) : '',
-		'initials'       => portal_si_professor_initials( get_the_title( $post ) ),
-		'email'          => sanitize_email( $email ),
-		'lattes_url'     => $lattes,
-		'formation'      => trim( $formation ),
+		'initials'        => portal_si_professor_initials( get_the_title( $post ) ),
+		'email'           => sanitize_email( $email ),
+		'regime'          => trim( $regime ),
+		'lattes_url'      => $lattes,
+		'curriculo_label' => portal_si_professor_curriculo_label( $lattes ),
+		'formation'       => trim( $formation ),
 		'formation_items' => portal_si_professor_lines_to_array( $formation ),
-		'biography'      => trim( $bio ),
-		'research_lines' => portal_si_professor_lines_to_array( $lines_raw ),
+		'biography'       => trim( $bio ),
+		'research_lines'  => portal_si_professor_lines_to_array( $lines_raw ),
 	);
 }
 

@@ -17,7 +17,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 function portal_si_coming_soon_page_slugs() {
 	$slugs = array(
 		'carreira-e-egressos',
-		'termos-de-uso',
 		'mapa-do-site',
 	);
 
@@ -110,7 +109,6 @@ function portal_si_coming_soon_message_for_slug( $slug ) {
 		'carreira-e-egressos'       => __( 'Informações sobre empregabilidade, trajetórias de egressos e oportunidades de carreira serão publicadas nesta seção.', 'portal-si-cefet' ),
 		'acessibilidade'            => __( 'A declaração de acessibilidade e os recursos deste portal para pessoas com deficiência serão publicados nesta seção.', 'portal-si-cefet' ),
 		'politica-de-privacidade'   => __( 'A política de privacidade e o tratamento de dados pessoais conforme a LGPD serão publicados nesta seção.', 'portal-si-cefet' ),
-		'termos-de-uso'             => __( 'Os termos de uso do portal institucional do curso serão publicados nesta seção.', 'portal-si-cefet' ),
 		'mapa-do-site'              => __( 'O mapa completo do portal está em atualização. Enquanto isso, use o menu principal ou o mapa no rodapé.', 'portal-si-cefet' ),
 	);
 

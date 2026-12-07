@@ -63,7 +63,7 @@ function portal_si_duvidas_items() {
 		array(
 			'id'         => 'em-breve',
 			'question'   => __( 'O que ainda está em construção?', 'portal-si-cefet' ),
-			'answer'     => __( 'Quando uma seção ainda não tem conteúdo, o portal mostra o aviso “Conteúdo em breve” e um caminho para a coordenação. Termos de Uso é um desses casos. O mapa das páginas publicadas está no rodapé de todas as telas.', 'portal-si-cefet' ),
+			'answer'     => __( 'Quando uma seção ainda não tem conteúdo, o portal mostra o aviso “Conteúdo em breve” e um caminho para a coordenação. O mapa das páginas publicadas está no rodapé de todas as telas.', 'portal-si-cefet' ),
 			'url'        => '#portal-mapa-do-site',
 			'link_label' => __( 'Ir ao mapa do rodapé', 'portal-si-cefet' ),
 		),

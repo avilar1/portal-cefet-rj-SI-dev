@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 						array(
 							'class'   => 'portal-main-nav__ufcirj',
 							'alt'     => '',
-							'variant' => 'mark-on-dark',
+							'variant' => 'campus-mg-on-dark',
 						)
 					);
 					?>

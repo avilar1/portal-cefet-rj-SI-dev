@@ -7,7 +7,7 @@
  *
  * Guia: docs/edicao-calendario-academico.md
  *
- * @see assets/documentos/calendario-academico-2026-campus-mg.pdf
+ * @see assets/documentos/calendario-graduacao.pdf
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -18,12 +18,12 @@ return array(
 	'year'              => 2026,
 	'campus'            => 'Maria da Graça',
 	'audience'          => 'Graduação',
-	'pdf_filename'      => 'calendario-academico-2026-campus-mg.pdf',
-	'pdf_label'         => 'Calendário Acadêmico 2026 — CONPUS (PDF unificado)',
-	'source_updated'    => '2025-11-11',
+	'pdf_filename'      => 'calendario-graduacao.pdf',
+	'pdf_label'         => 'Calendário de graduação (PDF oficial)',
+	'source_updated'    => '2026-12-06',
 	'official_page_url' => 'https://www.cefet-rj.br/index.php/calendarios-campus-maria-da-graca',
 
-	'intro' => 'Datas do ano letivo de 2026 para cursos de graduação no campus Maria da Graça. O resumo abaixo facilita a consulta; para feriados, sábados não letivos e detalhes de cada semana, use o PDF oficial.',
+	'intro' => 'Datas do ano letivo para cursos de graduação no campus Maria da Graça. O resumo abaixo facilita a consulta; em caso de divergência, prevalece o PDF oficial enviado pela coordenação.',
 
 	'year_overview' => array(
 		array(

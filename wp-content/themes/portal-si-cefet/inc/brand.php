@@ -32,6 +32,10 @@ define( 'PORTAL_SI_LOGO_ICON_FILE', 'assets/images/logo-si-icon.png' );
 define( 'PORTAL_SI_UFCIRJ_MARK_FILE', 'assets/images/ufcirj-mark.png' );
 /** Marca-mãe UFCIRJ — sigla branca (fundos escuros). */
 define( 'PORTAL_SI_UFCIRJ_MARK_ON_DARK_FILE', 'assets/images/ufcirj-mark-on-dark.png' );
+/** UFCIRJ + Campus Maria da Graça (fundos claros). */
+define( 'PORTAL_SI_UFCIRJ_CAMPUS_MG_FILE', 'assets/images/ufcirj-campus-mg.png' );
+/** UFCIRJ + Campus Maria da Graça (fundos escuros). */
+define( 'PORTAL_SI_UFCIRJ_CAMPUS_MG_ON_DARK_FILE', 'assets/images/ufcirj-campus-mg-on-dark.png' );
 
 /**
  * Habilita o campo "Logo" do Personalizador.
@@ -188,21 +192,31 @@ add_filter(
 /**
  * Dados da marca-mãe UFCIRJ (arquivos oficiais DPROV).
  *
- * @param string $variant mark|mark-on-dark
+ * @param string $variant mark|mark-on-dark|campus-mg|campus-mg-on-dark
  * @return array{url: string, width: int, height: int}
  */
 function portal_si_ufcirj_logo( $variant = 'mark-on-dark' ) {
 	$variant = sanitize_key( (string) $variant );
 	$defaults = array(
-		'mark'         => array(
+		'mark'               => array(
 			'file'   => PORTAL_SI_UFCIRJ_MARK_FILE,
 			'width'  => 257,
 			'height' => 240,
 		),
-		'mark-on-dark' => array(
+		'mark-on-dark'       => array(
 			'file'   => PORTAL_SI_UFCIRJ_MARK_ON_DARK_FILE,
 			'width'  => 277,
 			'height' => 240,
+		),
+		'campus-mg'          => array(
+			'file'   => PORTAL_SI_UFCIRJ_CAMPUS_MG_FILE,
+			'width'  => 520,
+			'height' => 156,
+		),
+		'campus-mg-on-dark'  => array(
+			'file'   => PORTAL_SI_UFCIRJ_CAMPUS_MG_ON_DARK_FILE,
+			'width'  => 520,
+			'height' => 156,
 		),
 	);
 	if ( ! isset( $defaults[ $variant ] ) ) {
@@ -220,7 +234,7 @@ function portal_si_ufcirj_logo( $variant = 'mark-on-dark' ) {
 /**
  * Imprime a marca-mãe UFCIRJ.
  *
- * @param array $args class, alt, variant (mark|mark-on-dark).
+ * @param array $args class, alt, variant (mark|mark-on-dark|campus-mg|campus-mg-on-dark).
  */
 function portal_si_the_ufcirj_logo( $args = array() ) {
 	$args = wp_parse_args(

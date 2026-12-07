@@ -217,8 +217,16 @@
 
 .portal-main-nav__ufcirj {
 	display: block;
-	height: 1.75rem;
+	height: 2rem;
 	width: auto;
+	max-width: min(100%, 14.5rem);
+}
+
+@media (max-width: 30rem) {
+	.portal-main-nav__ufcirj {
+		height: 1.65rem;
+		max-width: 11.5rem;
+	}
 }
 
 .portal-main-nav__brand-tagline {

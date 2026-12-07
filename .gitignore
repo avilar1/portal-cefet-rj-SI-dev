@@ -11,5 +11,11 @@ Thumbs.db
 # Materiais locais / pacotes DS completos (documentação oficial em docs/referencias/)
 contexto/
 
+# JPGs temporários do import Integra (bin/attach-professores-fotos-locais.php)
+wp-content/themes/portal-si-cefet/bin/tmp-fotos/
+
+# Cache local do export (pacote versionado fica em docs/pacote-corpo-docente/)
+wp-content/themes/portal-si-cefet/data/pacote-corpo-docente/
+
 # TCC — tabulação local para gráficos (fora do escopo do repositório)
 scripts/analise-usabilidade-tcc.py

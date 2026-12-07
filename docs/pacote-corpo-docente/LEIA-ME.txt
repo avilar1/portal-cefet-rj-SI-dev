@@ -1,0 +1,11 @@
+Pacote Corpo Docente — Portal SI UFCIRJ
+=====================================
+
+1) Edite professores.csv (Excel: salve de novo como CSV UTF-8).
+2) Coloque ou troque as fotos na pasta fotos/.
+3) O nome do arquivo da foto deve bater com a coluna foto_arquivo.
+4) Envie este ZIP (ou a pasta inteira) de volta para a Fábrica / editor.
+5) No wp-admin: Professores → Importar planilha → enviar o ZIP.
+
+Sem foto_arquivo (célula vazia) = avatar com iniciais no site.
+Mesmo nome ou e-mail atualiza o cadastro existente.

@@ -44,9 +44,15 @@ if ( empty( $professor ) ) {
 			<?php if ( ! empty( $professor['lattes_url'] ) ) : ?>
 				<p class="professor-profile__lattes-wrap">
 					<a class="professor-profile__lattes portal-btn portal-btn--secondary" href="<?php echo esc_url( $professor['lattes_url'] ); ?>" target="_blank" rel="noopener noreferrer">
-						<?php esc_html_e( 'Currículo Lattes', 'portal-si-cefet' ); ?>
+						<?php echo esc_html( ! empty( $professor['curriculo_label'] ) ? $professor['curriculo_label'] : __( 'Currículo', 'portal-si-cefet' ) ); ?>
 						<span class="screen-reader-text"><?php esc_html_e( '(abre em nova aba)', 'portal-si-cefet' ); ?></span>
 					</a>
+				</p>
+			<?php endif; ?>
+			<?php if ( ! empty( $professor['regime'] ) ) : ?>
+				<p class="professor-profile__regime">
+					<span class="professor-profile__regime-label"><?php esc_html_e( 'Regime:', 'portal-si-cefet' ); ?></span>
+					<?php echo esc_html( $professor['regime'] ); ?>
 				</p>
 			<?php endif; ?>
 		</div>

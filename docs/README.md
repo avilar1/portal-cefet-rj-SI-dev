@@ -44,6 +44,7 @@ A pasta `contexto/` na raiz do repositório permanece no `.gitignore` (materiais
 | [**edicao-fabrica-de-software.md**](edicao-fabrica-de-software.md) | **Fábrica de Software** — projetos e textos editáveis |
 | [**edicao-corpo-docente.md**](edicao-corpo-docente.md) | **Corpo docente** — perfis + importação CSV (RF12) |
 | [**modelo-professores.csv**](modelo-professores.csv) | **Planilha modelo** de professores (coordenação adapta a este formato) |
+| [**pacote-corpo-docente/**](pacote-corpo-docente/) | **Pacote CSV + fotos** para a coordenação editar e devolver em ZIP |
 | [**testes/rf16-parceiros.md**](testes/rf16-parceiros.md) | **Teste RF16** — canal de parceiros (casos + como rodar) |
 
 ## Layouts aprovados (prompts de implementação)

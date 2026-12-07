@@ -28,7 +28,7 @@ Prioridade Alta: [`REQUISITOS-PRIORIDADE.txt`](../REQUISITOS-PRIORIDADE.txt)
 | RF05 | Ingresso | ✅ | Links oficiais SISU |
 | RF06 | Documentos institucionais | ✅ | Publicações editáveis no wp-admin |
 | RF07 | Vida estudantil | ⬜ | Prioridade média |
-| RF08 | Corpo docente | ✅ | CPT `portal_professor`; e-mail no perfil; import CSV (RF12) |
+| RF08 | Corpo docente | ✅ | CPT `portal_professor`; regime + currículo Lattes/Integra; import CSV (RF12) alinhado a Profs-v2; 16 docentes seedados |
 
 **Institucional — MVP:** estrutura entregue; grade (RF03) e vida estudantil (RF07) dependem de conteúdo editorial.
 
@@ -41,7 +41,7 @@ Prioridade Alta: [`REQUISITOS-PRIORIDADE.txt`](../REQUISITOS-PRIORIDADE.txt)
 | RF09 | Projetos de pesquisa | ⬜ | Prioridade média |
 | RF10 | Projetos de extensão | ⬜ | Prioridade média |
 | RF11 | Hub Pesquisa e Extensão | 🟡 | Hub publicado; listagens em evolução |
-| RF12 | Importação planilha docentes | ✅ | CSV modelo + **Professores → Importar planilha**; cadastro manual continua |
+| RF12 | Importação planilha docentes | ✅ | Modelo `nome/titulacao/regime/curriculo/grupo` + opcionais; **Professores → Importar planilha** |
 
 **Corpo docente (RF08)** entregue como base dinâmica no wp-admin.
 
@@ -100,7 +100,7 @@ Prioridade Alta: [`REQUISITOS-PRIORIDADE.txt`](../REQUISITOS-PRIORIDADE.txt)
 | RF33 | Busca global | 🟡 | Páginas, professores, projetos fábrica |
 | RF34 | Sitemap XML | 🟡 | Plugin SEO |
 | RF12 | Import professores | ✅ | Modelo `docs/modelo-professores.csv` |
-| RNF03–07 | A11y, LGPD, DS gov.br | 🟡 | Contínuo |
+| RNF03–07 | A11y, LGPD, DS gov.br | 🟡 | Privacidade + Termos de Uso no rodapé; a11y/DS contínuos |
 
 **Operação:** deploy e backup documentados em [`DEPLOY.md`](DEPLOY.md) e [`BACKUP.md`](BACKUP.md).
 

@@ -40,7 +40,7 @@ if ( empty( $professor ) ) {
 				<p class="professor-card__excerpt"><?php echo esc_html( $professor['research_lines'][0] ); ?></p>
 			<?php endif; ?>
 			<?php if ( ! empty( $professor['lattes_url'] ) ) : ?>
-				<span class="professor-card__lattes"><?php esc_html_e( 'Currículo Lattes', 'portal-si-cefet' ); ?></span>
+				<span class="professor-card__lattes"><?php echo esc_html( ! empty( $professor['curriculo_label'] ) ? $professor['curriculo_label'] : __( 'Currículo', 'portal-si-cefet' ) ); ?></span>
 			<?php endif; ?>
 		</div>
 	</a>
