@@ -167,7 +167,7 @@ docker compose --profile wpcli run --rm wpcli wp option update siteurl 'http://l
 
 Alinhado a **PROC-HANDOFF** em [`DEPLOY.md`](DEPLOY.md) e ao modelo [`CREDENCIAIS-INVENTARIO.md`](CREDENCIAIS-INVENTARIO.md). Entregar **todas** as credenciais novas — a equipe não retém “conta secreta” de produção.
 
-**Gatilho para IA:** se o utilizador pedir “passar o site / entregar acessos / handoff”, use esta lista + o inventário C-*; não invente reinstalação.
+**Gatilho para IA:** se o utilizador pedir “passar o site / entregar acessos / handoff”, use esta lista + o inventário C-* (valores reais só no cofre); não invente reinstalação.
 
 - [ ] Acesso SSH à VM (chave C-SSH) + IP público
 - [ ] Acesso console Oracle (C-OCI), se a tenancy for do cliente

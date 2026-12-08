@@ -11,6 +11,13 @@ Thumbs.db
 # Materiais locais / pacotes DS completos (documentação oficial em docs/referencias/)
 contexto/
 
+# Entrega ao cliente / cofre / pacotes com dados de produção (nunca versionar)
+docs/COFRE-ENTREGA.md
+docs/OPERACAO-CLIENTE.md
+docs/portal-si-docs-entrega-cliente.zip
+docs/pacote-corpo-docente-merge/
+docs/pacote-corpo-docente-merge.zip
+
 # JPGs temporários do import Integra (bin/attach-professores-fotos-locais.php)
 wp-content/themes/portal-si-cefet/bin/tmp-fotos/
 

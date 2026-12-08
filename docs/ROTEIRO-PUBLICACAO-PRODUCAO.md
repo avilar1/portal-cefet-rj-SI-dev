@@ -165,20 +165,27 @@ sudo apt install -y git ca-certificates curl
 
 ### 3.3 Firewall na VM (iptables — frequente na Oracle)
 
-Muitas imagens Ubuntu na OCI têm regra final **REJECT**. Abra 80/443 **antes** do REJECT (ajuste o número da linha se necessário; o exemplo do deploy usa posição 6):
+Muitas imagens Ubuntu na OCI têm **REJECT all** no meio/fim da chain. Os `ACCEPT` de 80/443 **têm de ficar acima** dessa linha.  
+Veja o número da linha do REJECT e **insira nessa posição** (empurra o REJECT para baixo):
 
 ```bash
-sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 80 -j ACCEPT
-sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 443 -j ACCEPT
+sudo iptables -L INPUT -n --line-numbers
+# Ex.: se REJECT estiver na linha 5:
+sudo iptables -I INPUT 5 -m state --state NEW -p tcp --dport 80 -j ACCEPT
+sudo iptables -I INPUT 5 -m state --state NEW -p tcp --dport 443 -j ACCEPT
 ```
 
-Durante a instalação do WordPress (antes do Caddy), se for aceder por IP:8080 de fora:
+> **Erro comum:** `iptables -I INPUT 6` quando o REJECT já está na 5 → as regras novas ficam **depois** do REJECT e **não valem** (timeout no HTTPS; Caddy falha no Let’s Encrypt).
+
+Durante a instalação do WordPress (antes do Caddy), se for aceder por IP:8080 de fora, abra 8080 **também antes** do REJECT. Depois do HTTPS estável, pode remover 8080.
+
+Persista as regras:
 
 ```bash
-sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 8080 -j ACCEPT
+sudo apt install -y iptables-persistent
+sudo netfilter-persistent save
 ```
 
-Persista as regras (ex.: pacote `iptables-persistent` / netfilter-persistent) para sobreviver a reboot.  
 **Security List da Oracle** e **iptables** têm de estar os dois corretos.
 
 ### 3.4 Instalar Docker Engine + Compose plugin
@@ -450,7 +457,8 @@ Agende a **Parte 10** com a coordenação.
 ### Feito quando
 - [ ] Cliente entra sozinho no console Oracle (MFA deles)
 - [ ] Cliente entra no wp-admin
-- [ ] Inventário marcado como **entregue**
+- [ ] Inventário marcado como **entregue** (cofre do cliente — fora do Git)
+- [ ] Cliente recebe guias `edicao-*.md` + `DEPLOY.md` / `BACKUP.md`
 - [ ] Fábrica sem MFA/senha “oficial” retida como dona
 
 ---

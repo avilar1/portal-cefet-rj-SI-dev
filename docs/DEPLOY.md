@@ -243,14 +243,15 @@ sudo systemctl enable caddy
 
 ### iptables (Oracle / Ubuntu com REJECT final)
 
-Garantir **antes** da regra de REJECT:
+Os `ACCEPT` de 80/443 **têm de ficar acima** da regra `REJECT all`. Veja o número da linha do REJECT (`iptables -L INPUT -n --line-numbers`) e insira **nessa** posição:
 
 ```bash
-sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 80 -j ACCEPT
-sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 443 -j ACCEPT
+# Ex.: REJECT na linha 5 → use -I INPUT 5 (não use um índice depois do REJECT)
+sudo iptables -I INPUT 5 -m state --state NEW -p tcp --dport 80 -j ACCEPT
+sudo iptables -I INPUT 5 -m state --state NEW -p tcp --dport 443 -j ACCEPT
 ```
 
-Persistir (ex.: `iptables-persistent`). Depois do HTTPS estável, **não** é necessário expor 8080 na Internet.
+Persistir: `iptables-persistent` / `netfilter-persistent save`. Depois do HTTPS estável, **não** é necessário expor 8080 na Internet.
 
 ### DNS provisório
 
@@ -359,14 +360,15 @@ Quem clona o repo **não** recebe o site completo — só o código. Conteúdo =
 Ordem mínima:
 
 1. Backup completo recente (SQL + uploads + cópia segura do `.env`) — [`BACKUP.md`](BACKUP.md)
-2. Preencher inventário de credenciais (todas as linhas C-*)
+2. Preencher inventário de credenciais (todas as linhas C-*) — fora do Git / cofre
 3. Confirmar URL pública atual = domínio **provisório**
 4. Entregar guias de edição (`docs/edicao-*.md`, `conteudo-wordpress-vs-codigo.md`)
 5. Entregar este ficheiro + `BACKUP.md` + apontar **PROC-DOMINIO**
 6. Criar editores (quando e-mails confirmados); papel Editor para rotina, Admin só para quem a coordenação definir
 7. Registar limitações conhecidas (SMTP, domínio provisório) por escrito na entrega
 
-Checklist espelhado em [`BACKUP.md`](BACKUP.md) § handoff.
+Checklist espelhado em [`BACKUP.md`](BACKUP.md) § handoff.  
+Inventário modelo: [`CREDENCIAIS-INVENTARIO.md`](CREDENCIAIS-INVENTARIO.md) (sem valores reais de produção).
 
 ---
 

@@ -12,6 +12,8 @@ Este ficheiro no Git é só o **modelo**. A cópia **preenchida com senhas** **n
 
 **Relacionado:** roteiro Parte a Parte em [`ROTEIRO-PUBLICACAO-PRODUCAO.md`](ROTEIRO-PUBLICACAO-PRODUCAO.md) · procedimentos em [`DEPLOY.md`](DEPLOY.md) · backup/handoff em [`BACKUP.md`](BACKUP.md).
 
+> Valores reais de produção (URL, IP, logins, senhas, chaves) ficam **só no cofre** / `contexto/` — **nunca** neste repositório.
+
 ---
 
 ## Regras duras
